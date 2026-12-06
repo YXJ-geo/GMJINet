@@ -73,7 +73,7 @@ Details: [`docs/method.md`](docs/method.md).
 │   │   ├── Methods.py                     losses, metrics, normalisation, plotting
 │   │   ├── MakeDataset.py                 thin torch Dataset wrapper
 │   │   ├── train_pretrain.py              supervised multiclass pre-training
-│   │   ├── train_pretrain_single_input.py single-input ablation
+│   │   ├── train_pretrain_single_input.py pre-training of the MIMO_VNet baseline
 │   │   ├── finetune_regular.py            physics fine-tuning, regular models
 │   │   ├── finetune_regular_vnet.py       same, with the MIMO_VNet baseline network
 │   │   ├── predict_synthetic.py           synthetic-case inversion + figures
@@ -81,13 +81,12 @@ Details: [`docs/method.md`](docs/method.md).
 │   │   ├── evaluate_dice_misfit.py        Dice-vs-misfit trade-off curves
 │   │   ├── gen_regular_models.py          build regular synthetic models
 │   │   ├── gen_cb_rw_model.py             build cuboid / random-walk models
-│   │   ├── save_regs.py                   save regular-model sets
 │   │   └── plot_*.py, heat_map.py, point_cloud.py, triangle_map.py
 │   └── synthetic_models/    # generator for 3-D property models (.dat)
 │       ├── Random_walk.py, Random_walk_type.py, Regrand.py, Partials.py
-│       ├── generate_models.py, plot_one_model.py
+│       └── generate_models.py
 ├── matlab/
-│   ├── kernel_matrix/       # gravity / magnetic kernel matrices G (56×64×24, 64×48×32)
+│   ├── kernel_matrix/       # gravity / magnetic kernel matrices G (56 × 64 × 24)
 │   └── forward/             # d = G·m for random-walk, cuboid, regular, single-property sets
 ├── docs/                    # method, data format, reproduction notes
 ├── data/                    # placeholder: where to put datasets (nothing is committed)

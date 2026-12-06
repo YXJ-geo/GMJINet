@@ -98,7 +98,7 @@ trade-off; `plot_dice_curve.py` and `plot_dice_misfit_curve.py` render them.
 | Variant | How |
 |---|---|
 | MIMO_VNet instead of MBIOVnet | `finetune_regular_vnet.py` (instantiates `MIMO_VNet`; the file name follows the original experiment) |
-| single-input network | `train_pretrain_single_input.py` |
+| single-input network | `train_pretrain_single_input.py` — despite the file name it instantiates `MIMO_VNet`, i.e. the baseline pre-training |
 
 The traditional joint-inversion comparisons reported in the paper (cross-gradient CG,
 Gramian, FCM) are **not** part of this repository: only the deep-learning method is
