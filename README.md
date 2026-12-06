@@ -24,7 +24,7 @@ What is included:
 * **physics-constrained fine-tuning** with forward-operator data misfit,
 * prediction / evaluation / figure scripts,
 * the MATLAB code for model generation, kernel matrices, forward modelling, and the
-  two traditional joint-inversion baselines (cross-gradient CG, Gramian).
+  cross-gradient joint-inversion baseline.
 
 What is **not** included, and why:
 
@@ -32,6 +32,7 @@ What is **not** included, and why:
 |---|---|
 | Synthetic datasets (~132 GB, 3.4 M files) and kernel matrices (~0.6–2.4 GB each) | Too large for git; regenerated exactly by the MATLAB code here (see `docs/data_format.md`) |
 | The full 1–80 epoch checkpoint series (~1.75 GB) and the fine-tuned field weights | Only the converged checkpoint is committed — see [`weights/`](weights/README.md); the trajectory is available on request |
+| Gramian-constraint and FCM baseline codes | Not released; the comparison results are reported in the manuscript |
 | Field data from the Jining (济宁) and Galinge (尕林格) surveys | Survey data are not ours to redistribute |
 | Manuscript, response letters, review reports | Unpublished material |
 
@@ -94,8 +95,7 @@ Details: [`docs/method.md`](docs/method.md).
 │   ├── kernel_matrix/       # gravity / magnetic kernel matrices G (56×64×24, 64×48×32)
 │   ├── forward/             # d = G·m for random-walk, cuboid, regular, single-property sets
 │   ├── field_preprocess/    # Surfer .grd → .mat, reduction to the pole, vertical derivative
-│   └── baselines/           # traditional joint inversion: ccg/ (cross-gradient + CG),
-│                            # gramian/ (Gramian constraint)
+│   └── baselines/           # traditional joint inversion: ccg/ (cross-gradient + CG)
 ├── docs/                    # method, data format, reproduction notes
 ├── data/                    # placeholder: where to put datasets (nothing is committed)
 ├── weights/                 # released pre-trained checkpoint (the only binary here)

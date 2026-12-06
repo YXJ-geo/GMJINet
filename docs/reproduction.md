@@ -108,10 +108,10 @@ the script (`filepath_nn` near the top) — point it at the `.pth` produced by s
 | single-input network | `train_pretrain_single_input.py` |
 | open (continuous) properties | `finetune_open_properties.py` |
 | cross-gradient CG | `matlab/baselines/ccg/main_CG.m` |
-| Gramian constraint | `matlab/baselines/gramian/main.m`, `main2.m` |
 
-The two MATLAB baselines expect the same kernel matrices and model files; both write
-their inverted models to the working directory.
+The MATLAB baseline expects the same kernel matrices and model files as the deep-learning
+pipeline, and writes its inverted models to the working directory. The Gramian-constraint
+and FCM comparisons are not part of this repository.
 
 ---
 
