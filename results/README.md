@@ -10,10 +10,8 @@ clone of this repository, with the datasets and kernel matrices from the Zenodo 
 
 | Variant | Weight | Consistent Dice | Density Dice | Magnetization Dice | Gravity misfit (mGal) | Magnetic misfit (nT) |
 |---|---|---|---|---|---|---|
-| `D`  | `pretrained_mbiovnet_ep80.pth`      | 0.7076 | 0.6864 | 0.7490 | 0.5668 | 135.9287 |
-| `P`  | `finetuned_synthetic_2000_25w2.pth` | 0.7330 | 0.7084 | 0.7689 | 0.2359 | 82.6437 |
-| `VD` | `pretrained_mimovnet_ep80.pth`      | 0.5538 | 0.5833 | 0.6584 | 0.4683 | 212.9611 |
-| `VP` | `finetuned_synthetic_vnet.pth`      | 0.5063 | 0.5784 | 0.6913 | 0.2453 | 88.1736 |
+| `D`  | `pretrained_gmjinet.pth`  | 0.7076 | 0.6864 | 0.7490 | 0.5668 | 135.9287 |
+| `P`  | `finetuned_gmjinet.pth`   | 0.7330 | 0.7084 | 0.7689 | 0.2359 | 82.6437 |
 
 Comparison with the values printed in the manuscript:
 
@@ -29,8 +27,8 @@ misfit reproduces as 0.236 instead of 0.240.
 
 ## Figures
 
-`truth/` holds the synthetic model and its anomalies (shared by all variants); the other
-four folders hold the inversion of each variant. All names end with the variant tag.
+`truth/` holds the synthetic model and its anomalies; the other two folders hold the
+inversion of each variant. All names end with the variant tag.
 
 | File | Content |
 |---|---|
@@ -50,10 +48,8 @@ The section figures use a true plane slice (fixed `x` for AA/CC, fixed `y` for B
 
 ```bash
 cd python/multiclass
-GMJINET_VARIANT=D  python predict_synthetic.py    # writes *XD.png next to the script
-GMJINET_VARIANT=P  python predict_synthetic.py    # *XP.png
-GMJINET_VARIANT=VD python predict_synthetic.py    # *VD.png
-GMJINET_VARIANT=VP python predict_synthetic.py    # *VP.png
+GMJINET_VARIANT=D python predict_synthetic.py    # writes *XD.png next to the script
+GMJINET_VARIANT=P python predict_synthetic.py    # *XP.png
 ```
 
 Each run prints the five metrics to stdout and writes the figures at 600 dpi. The copies

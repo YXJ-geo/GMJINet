@@ -16,8 +16,8 @@ research code, cleaned up so that the experiments can be inspected and re-run.
 
 What is included:
 
-* network definitions (MBIOVnet and the baseline network used for comparison),
-* the checkpoints the scripts load (`weights/`, ~71 MB),
+* the network definition (`MBIOVnet`),
+* the two checkpoints the scripts load (`weights/`, ~44 MB),
 * supervised **multiclass pre-training**,
 * **physics-constrained fine-tuning** with forward-operator data misfit,
 * prediction and figure scripts (2-D sections and 3-D model views),
@@ -70,13 +70,10 @@ Details: [`docs/method.md`](docs/method.md).
 │   ├── multiclass/          # main pipeline (the method in the paper)
 │   │   ├── MBIOVnet.py                    network: dual encoders + shared encoder
 │   │   │                                  + dynamic decoupling + dual decoders
-│   │   ├── MIMO_VNet.py                   multi-input/multi-output VNet baseline
 │   │   ├── Methods.py                     losses, metrics, normalisation, plotting
 │   │   ├── MakeDataset.py                 thin torch Dataset wrapper
 │   │   ├── train_pretrain.py              supervised multiclass pre-training
-│   │   ├── train_pretrain_single_input.py pre-training of the MIMO_VNet baseline
 │   │   ├── finetune_regular.py            physics fine-tuning, regular models
-│   │   ├── finetune_regular_vnet.py       same, with the MIMO_VNet baseline network
 │   │   ├── predict_synthetic.py           inversion + 2-D/3-D model and data figures
 │   │   └── gen_cb_rw_model.py             build cuboid / random-walk models
 │   └── synthetic_models/    # generator for 3-D property models (.dat)
@@ -87,7 +84,7 @@ Details: [`docs/method.md`](docs/method.md).
 │   └── forward/             # d = G·m for random-walk, cuboid, regular, single-property sets
 ├── docs/                    # method, data format, reproduction notes
 ├── data/                    # placeholder: where to put datasets (nothing is committed)
-├── weights/                 # released pre-trained checkpoint (the only binary here)
+├── weights/                 # released pre-trained and fine-tuned checkpoints
 ├── results/                 # reproduced figures + metrics (see results/README.md)
 ├── requirements.txt
 ├── LICENSE                  # MIT
@@ -173,7 +170,7 @@ python predict_synthetic.py          # variant D (default)
 GMJINET_VARIANT=P python predict_synthetic.py   # variant P
 ```
 
-**Skipping stage 1.** `weights/` ships the epoch-80 pre-trained network, and the
+**Skipping stage 1.** `weights/` ships the converged pre-trained network, and the
 fine-tuning / prediction scripts load it by file name, so pre-training (and building the
 132 GB training set) is not required to work with the later stages. Later stages still
 need the kernel matrices, which are used as the forward operator.
@@ -193,8 +190,6 @@ synthetic case, for the four variants:
 |---|---|---|---|---|---|
 | `D`  (pre-trained MBIOVnet)        | 0.7076 | 0.6864 | 0.7490 | 0.5668 | 135.9287 |
 | `P`  (physics-fine-tuned MBIOVnet) | 0.7330 | 0.7084 | 0.7689 | 0.2359 | 82.6437 |
-| `VD` (pre-trained MIMO_VNet)       | 0.5538 | 0.5833 | 0.6584 | 0.4683 | 212.9611 |
-| `VP` (fine-tuned MIMO_VNet)        | 0.5063 | 0.5784 | 0.6913 | 0.2453 | 88.1736 |
 
 `D` and `P` correspond to the D-GMJINet and P-GMJINet rows of Table 1 in the manuscript
 (see [`results/README.md`](results/README.md) for the side-by-side comparison).

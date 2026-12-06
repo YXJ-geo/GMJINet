@@ -75,9 +75,9 @@ if __name__ == '__main__':
     filepath_val_grav_RW = _DATA_ROOT + r'/Generate_data/data56x64_Jining_singlebodyRW160/val_part_grav/data{}.mat'
     filepath_val_mag_RW = _DATA_ROOT + r'/Generate_data/data56x64_Jining_singlebodyRW160/val_part_mag/data{}.mat'
 
-    filepath_nn_params = r'pretrained_mbiovnet_ep'
-    filepath_nn_model = r'model_mbiovnet_jining.pth'
-    filepath_loss = './mbiovnet_pretrain_nonoise.csv'
+    filepath_nn_params = r'pretrained_gmjinet_ep'
+    filepath_nn_model = r'model_gmjinet.pth'
+    filepath_loss = './gmjinet_pretrain.csv'
 
     def value_to_index(m_prop, prop_list, tol=1e-6):
         index = np.full_like(m_prop, fill_value=-1, dtype=np.int64)

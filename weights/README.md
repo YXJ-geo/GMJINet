@@ -1,31 +1,29 @@
 # Released network parameters
 
-`weights/` holds the network parameters used by the fine-tuning and prediction scripts.
-These are the only binary artefacts in this repository (~92 MB in total); datasets and
+`weights/` holds the two checkpoints used by the fine-tuning and prediction scripts.
+These are the only binary artefacts in this repository (~44 MB in total); datasets and
 kernel matrices are not distributed.
 
-| File | Stage | Architecture | Size | Produced by | Loaded by |
-|---|---|---|---|---|---|
-| `pretrained_mbiovnet_ep80.pth` | pre-trained (epoch 80) | `MBIOVnet(nla='none', 5, 5)` | 21.9 MB | `train_pretrain.py` | `finetune_regular.py`, `finetune_regular_vnet.py`, `predict_synthetic.py` (variant `D`) |
-| `pretrained_mimovnet_ep80.pth` | pre-trained (epoch 80), baseline | `MIMO_VNet(nla='none', 5, 5)` | 13.4 MB | `train_pretrain_single_input.py` | `finetune_regular_vnet.py`, `predict_synthetic.py` (variant `VD`) |
-| `finetuned_synthetic_2000_25w2.pth` | physics-fine-tuned on synthetic models | `MBIOVnet(nla='none', 5, 5)` | 21.9 MB | `finetune_regular.py` | `predict_synthetic.py` (variant `P`) — reproduces Table 1, P-GMJINet |
-| `finetuned_synthetic_vnet.pth` | physics-fine-tuned, baseline network | `MIMO_VNet(nla='none', 5, 5)` | 13.4 MB | `finetune_regular_vnet.py` | `predict_synthetic.py` (variant `VP`) |
+| File | Stage | Produced by | Loaded by |
+|---|---|---|---|
+| `pretrained_gmjinet.pth` | multiclass pre-training (converged) | `train_pretrain.py` | `finetune_regular.py`, `predict_synthetic.py` (variant `D`) |
+| `finetuned_gmjinet.pth` | physics-constrained fine-tuning | `finetune_regular.py` | `predict_synthetic.py` (variant `P`) |
 
-All four were verified to load with `load_state_dict` against this repository's network
-definitions (323 parameter tensors for `MBIOVnet`, 172 for `MIMO_VNet`).
+Both were verified to load with `load_state_dict` against this repository's network
+definition (323 parameter tensors).
 
 ## Reproducing the paper's synthetic-table rows
 
 The paper's Table 1 (partially homologous model combination) is reproduced by
 `python/multiclass/predict_synthetic.py`, which builds the synthetic model and the noisy
 anomalies internally (noise seeds 1 and 2, 1 % of the maximum amplitude). Select the row
-with the environment variable `GMJINET_VARIANT`: `D` (default), `P`, `VD` or `VP`.
+with the environment variable `GMJINET_VARIANT`: `D` (default) or `P`.
 
-| Row | Weight to use | Dice: consistent | Dice: density | Dice: magnetization | Gravity misfit (mGal) | Magnetic misfit (nT) |
+| Row | Weight | Dice: consistent | Dice: density | Dice: magnetization | Gravity misfit (mGal) | Magnetic misfit (nT) |
 |---|---|---|---|---|---|---|
-| **D-GMJINet**, paper | `pretrained_mbiovnet_ep80.pth` | 0.708 | 0.686 | 0.749 | 0.567 | 135.929 |
+| **D-GMJINet**, paper | `pretrained_gmjinet.pth` | 0.708 | 0.686 | 0.749 | 0.567 | 135.929 |
 | D-GMJINet, reproduced | same | 0.7076 | 0.6864 | 0.7490 | 0.5668 | 135.9287 |
-| **P-GMJINet**, paper | `finetuned_synthetic_2000_25w2.pth` | 0.733 | 0.708 | 0.769 | 0.240 | 82.644 |
+| **P-GMJINet**, paper | `finetuned_gmjinet.pth` | 0.733 | 0.708 | 0.769 | 0.240 | 82.644 |
 | P-GMJINet, reproduced | same | 0.7330 | 0.7084 | 0.7689 | 0.2359 | 82.6437 |
 
 The data-driven row matches to all printed digits. The physics-constrained row matches on
@@ -37,8 +35,7 @@ import torch
 from MBIOVnet import MBIOVnet
 
 model = MBIOVnet(nla='none', num_classes_grav=5, num_classes_mag=5)
-model.load_state_dict(torch.load('weights/finetuned_synthetic_2000_25w2.pth',
-                                 map_location='cpu'))
+model.load_state_dict(torch.load('weights/finetuned_gmjinet.pth', map_location='cpu'))
 model.eval()
 ```
 

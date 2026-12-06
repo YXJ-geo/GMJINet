@@ -51,8 +51,6 @@ The 2-D anomaly grids are promoted to 3-D by treating the survey as a thin slab:
 Output activation is `nla="none"`: the loss functions apply their own sigmoid /
 softmax handling.
 
-Baseline in the same folder: `MIMO_VNet.py` (multi-input multi-output VNet), used by
-`finetune_regular_vnet.py` for the architecture comparison.
 
 ---
 

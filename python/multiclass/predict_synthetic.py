@@ -12,7 +12,6 @@ from Methods import *
 import h5py
 import os
 import torch.backends.cudnn as cudnn
-from MIMO_VNet import *
 from MBIOVnet import *
 
 seed = 42
@@ -196,25 +195,16 @@ if __name__ == "__main__":
 
     banner = True
 
-    # Table 1 rows: D = pre-trained MBIOVnet (D-GMJINet), P = physics-fine-tuned
-    # MBIOVnet (P-GMJINet), VD / VP = MIMO_VNet baseline. Override with
-    # GMJINET_VARIANT=P (default is D).
+    # Two rows of the paper's synthetic table: D = pre-trained network,
+    # P = physics-fine-tuned network. Override with GMJINET_VARIANT=P (default D).
     variant = os.environ.get('GMJINET_VARIANT', 'D').upper()
 
     if variant == 'P':
-        filepath_nn = _WEIGHTS + r'/finetuned_synthetic_2000_25w2.pth'
+        filepath_nn = _WEIGHTS + r'/finetuned_gmjinet.pth'
         net_name = 'XP'
         model = MBIOVnet(nla='none', num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
-    elif variant == 'VD':
-        filepath_nn = _WEIGHTS + r'/pretrained_mimovnet_ep80.pth'
-        net_name = 'VD'
-        model = MIMO_VNet(nla='none', num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
-    elif variant == 'VP':
-        filepath_nn = _WEIGHTS + r'/finetuned_synthetic_vnet.pth'
-        net_name = 'VP'
-        model = MIMO_VNet(nla='none', num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
     else:
-        filepath_nn = _WEIGHTS + r'/pretrained_mbiovnet_ep80.pth'
+        filepath_nn = _WEIGHTS + r'/pretrained_gmjinet.pth'
         net_name = 'XD'
         model = MBIOVnet(nla='none', num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 

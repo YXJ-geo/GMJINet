@@ -43,14 +43,13 @@ scripts load by file name, so **stage 1 (pre-training) can be skipped**:
 
 ```bash
 cd python/multiclass
-python finetune_regular.py     # loads <repo>/weights/pretrained_mbiovnet_ep80.pth
+python finetune_regular.py     # loads <repo>/weights/pretrained_gmjinet.pth
 python predict_synthetic.py
 ```
 
-The released weights are `pretrained_mbiovnet_ep80.pth` (method) and
-`pretrained_mimovnet_ep80.pth` (baseline); see
+The released weights are `pretrained_gmjinet.pth` and `finetuned_gmjinet.pth`; see
 [`../weights/README.md`](../weights/README.md) for the loader snippet. Only the
-converged checkpoints are committed, not the full 1–80 epoch trajectory.
+converged checkpoints are committed, not the full epoch trajectory.
 
 ---
 
@@ -86,16 +85,11 @@ python predict_synthetic.py     # inversion, 2-D sections, 3-D views, data/resid
 ```
 
 `predict_synthetic.py` prints the Dice and misfit values of Table 1. Select the row with
-the environment variable `GMJINET_VARIANT` (`D` default, `P`, `VD`, `VP`).
+the environment variable `GMJINET_VARIANT` (`D` default, or `P`).
 
 ---
 
-## 2. Ablations
-
-| Variant | How |
-|---|---|
-| MIMO_VNet instead of MBIOVnet | `finetune_regular_vnet.py` (instantiates `MIMO_VNet`; the file name follows the original experiment) |
-| single-input network | `train_pretrain_single_input.py` — despite the file name it instantiates `MIMO_VNet`, i.e. the baseline pre-training |
+## 2. What is not released
 
 The traditional joint-inversion comparisons reported in the paper (cross-gradient CG,
 Gramian, FCM) are **not** part of this repository: only the deep-learning method is
