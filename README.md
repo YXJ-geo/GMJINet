@@ -217,9 +217,8 @@ synthetic case, for the two variants:
 
 ## 8. Status
 
-The manuscript is under review. This repository is kept **private** until the paper is
-accepted; it will be made public together with the accepted version. Code availability
-statements in the manuscript refer to this repository.
+The manuscript is under review. Code availability statements in the manuscript refer to
+this repository.
 
 ---
 
