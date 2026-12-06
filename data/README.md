@@ -67,10 +67,3 @@ model geometries. Expect hours of MATLAB time for the full 108 800-sample set.
 Full description of every file format: [`../docs/data_format.md`](../docs/data_format.md).
 
 ---
-
-## What is not distributed
-
-* **Field survey data** (Jining Jining, Galinge Galinge) and the survey-processing scripts:
-  not redistributable.
-* **The 132 GB superset** of all synthetic experiments tried during the study: only the
-  two datasets used by the released pre-training script are archived.
