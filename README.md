@@ -126,8 +126,7 @@ to train and invert if datasets are provided.
 Datasets and kernel matrices are **not** in the repository — they are archived separately:
 
 > **GMJINet — synthetic datasets and kernel matrices**
-> Zenodo, DOI: <https://doi.org/10.5281/zenodo.XXXXXXX>
-> <!-- replace XXXXXXX with the real record id after publishing -->
+> Zenodo, DOI: <https://doi.org/10.5281/zenodo.24890472>
 > ≈ 4.5 GB in five `.tar` archives (108 800 `.mat` samples + 2 kernel matrices); unpack
 > into one directory.
 
@@ -230,7 +229,7 @@ If you use this code, please cite the manuscript (see [`CITATION.cff`](CITATION.
 @article{gmjin2026,
   title   = {Deep Learning for Joint Inversion of Gravity and Magnetic Data via
              Multiclass Pre-Training and Physics-Constrained Fine-Tuning},
-  author  = {TODO},
+  author  = {Yan, Xingjian and Liu, Shuang},
   journal = {Geophysical Journal International},
   year    = {2026},
   note    = {under review}

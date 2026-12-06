@@ -17,8 +17,7 @@ There are two ways to obtain that directory.
 The synthetic datasets and kernel matrices used in the paper are archived on Zenodo:
 
 > **GMJINet — synthetic datasets and kernel matrices**
-> DOI: <https://doi.org/10.5281/zenodo.XXXXXXX>
-> <!-- replace XXXXXXX with the real record id after publishing the Zenodo record -->
+> DOI: <https://doi.org/10.5281/zenodo.24890472>
 
 Download the five `.tar` archives, extract them **into the same directory**, and set
 `DL_DATA_ROOT` to it. Total download ≈ 4.5 GB, ≈ 108 800 `.mat` files.
