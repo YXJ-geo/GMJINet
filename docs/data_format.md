@@ -112,13 +112,10 @@ your own survey, the code needs two files with the same shapes the loaders expec
 <DL_FIELD_ROOT>/data_processed/mag/Jining_Fielddata_RTPmag.mat      % RTP magnetics
 ```
 
-`matlab/field_preprocess/` converts Surfer grids to this form:
-
-| Script | Purpose |
-|---|---|
-| `grd2mat.m` | Surfer `.grd` → `.mat` matrix |
-| `Surfer2MatrixNew.m` | grid → matrix with the survey header/geometry |
-| `RTP.m`, `RTP_Za2Za_vert.m` | reduction to the pole, vertical derivative |
+`matlab/field_preprocess/` is not part of this repository — the survey preprocessing
+(Surfer grid conversion, reduction to the pole, vertical derivative) is withheld together
+with the survey data. Supply the two `.mat` files above in whatever way suits your own
+data; only their variable names and shapes matter to the loaders.
 
 The kernel matrix must be built on the **same grid and observation geometry** as the
 survey data, otherwise the forward-operator misfit in the fine-tuning step is
