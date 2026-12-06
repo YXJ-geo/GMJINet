@@ -19,6 +19,7 @@ research code, cleaned up so that the experiments can be inspected and re-run.
 What is included:
 
 * network definitions (MBIOVnet and the baselines used for comparison),
+* the converged pre-trained checkpoint the scripts load (`weights/`, ~35 MB),
 * supervised **multiclass pre-training**,
 * **physics-constrained fine-tuning** with forward-operator data misfit,
 * prediction / evaluation / figure scripts,
@@ -30,7 +31,7 @@ What is **not** included, and why:
 | Excluded | Why |
 |---|---|
 | Synthetic datasets (~132 GB, 3.4 M files) and kernel matrices (~0.6–2.4 GB each) | Too large for git; regenerated exactly by the MATLAB code here (see `docs/data_format.md`) |
-| Trained weights (`*.pth`, ~18 GB) | Observable from the released code; available on request |
+| The full 1–80 epoch checkpoint series (~1.75 GB) and the fine-tuned field weights | Only the converged checkpoint is committed — see [`weights/`](weights/README.md); the trajectory is available on request |
 | Field data from the Jining (济宁) and Galinge (尕林格) surveys | Survey data are not ours to redistribute |
 | Manuscript, response letters, review reports | Unpublished material |
 
@@ -97,6 +98,7 @@ Details: [`docs/method.md`](docs/method.md).
 │                            # gramian/ (Gramian constraint)
 ├── docs/                    # method, data format, reproduction notes
 ├── data/                    # placeholder: where to put datasets (nothing is committed)
+├── weights/                 # released pre-trained checkpoint (the only binary here)
 ├── requirements.txt
 ├── LICENSE                  # MIT
 └── CITATION.cff
@@ -174,6 +176,12 @@ python predict_synthetic.py
 python evaluate_testset.py
 python evaluate_dice_misfit.py
 ```
+
+**Skipping stage 1.** `weights/` ships the epoch-80 pre-trained network, and the
+fine-tuning / prediction scripts load it by file name, so pre-training (and building the
+132 GB training set) is not required to work with the later stages. Each later stage
+still needs the data it operates on: the kernel matrices for the forward operator, and
+the survey grids for the field case.
 
 Checkpoints and figures are written next to the scripts (the working directory), as in
 the original experiments.

@@ -205,18 +205,19 @@ if __name__ == '__main__':
     filepath_nn_model = r'Model_Jining_MBIOVnet_Soft变物性数据集_无噪.pth'
     filepath_loss = './MBIOVnet_变物性数据集_注意力_无噪.csv'
 
-    # 读取野外数据
-    tru_grav = scio.loadmat(filepath_field_grav)
-    field_d_grav = tru_grav['A']
-    field_d_grav = np.nan_to_num(field_d_grav)
-    field_d_grav = field_d_grav.reshape((1, 1, yobs, xobs), order='F')
-    field_d_grav = torch.tensor(field_d_grav, dtype=torch.float32)
+    # 读取野外数据（仅用于训练过程中的监控；本地没有该数据时自动跳过）
+    if _os.path.exists(filepath_field_grav) and _os.path.exists(filepath_field_mag):
+        tru_grav = scio.loadmat(filepath_field_grav)
+        field_d_grav = np.nan_to_num(tru_grav['A'])
+        field_d_grav = field_d_grav.reshape((1, 1, yobs, xobs), order='F')
+        field_d_grav = torch.tensor(field_d_grav, dtype=torch.float32)
 
-    tru_mag = scio.loadmat(filepath_field_mag)
-    field_d_mag = tru_mag['Tp']
-    field_d_mag = np.nan_to_num(field_d_mag)
-    field_d_mag = field_d_mag.reshape((1, 1, yobs, xobs), order='F')
-    field_d_mag = torch.tensor(field_d_mag, dtype=torch.float32)
+        tru_mag = scio.loadmat(filepath_field_mag)
+        field_d_mag = np.nan_to_num(tru_mag['Tp'])
+        field_d_mag = field_d_mag.reshape((1, 1, yobs, xobs), order='F')
+        field_d_mag = torch.tensor(field_d_mag, dtype=torch.float32)
+    else:
+        field_d_grav = field_d_mag = None
 
     kernel_grav = h5py.File(filepath_kernel_grav)
     kernel_mag = h5py.File(filepath_kernel_mag)
@@ -492,8 +493,11 @@ if __name__ == '__main__':
     # 验证集标准化，采用全局标准化参数mean, std
     val_d_grav = Zscore_Normalization_Val_t(val_d_grav, tra_d_grav_mean, tra_d_grav_std)
     val_d_mag = Zscore_Normalization_Val_t(val_d_mag, tra_d_mag_mean, tra_d_mag_std)
-    field_d_grav_n = Zscore_Normalization_Val_t(field_d_grav, tra_d_grav_mean, tra_d_grav_std)
-    field_d_mag_n = Zscore_Normalization_Val_t(field_d_mag, tra_d_mag_mean, tra_d_mag_std)
+    if field_d_grav is not None:
+        field_d_grav_n = Zscore_Normalization_Val_t(field_d_grav, tra_d_grav_mean, tra_d_grav_std)
+        field_d_mag_n = Zscore_Normalization_Val_t(field_d_mag, tra_d_mag_mean, tra_d_mag_std)
+    else:
+        field_d_grav_n = field_d_mag_n = None
     # val_m_grav = Zscore_Normalization_label_Val_t(val_m_grav, tra_m_grav_mean, tra_m_grav_std)
     # val_m_mag = Zscore_Normalization_label_Val_t(val_m_mag, tra_m_mag_mean, tra_m_mag_std)
     print('tra_d_grav_mean={}, tra_d_grav_std={}'.format(tra_d_grav_mean, tra_d_grav_std))
@@ -685,45 +689,46 @@ if __name__ == '__main__':
         # 使用模型预测时必须要使用model.eval()关闭BN和丢弃层！！
         model.eval()
 
-        # 野外数据预测
-        with torch.no_grad() and torch.amp.autocast(device_type='cuda', enabled=enabled):
-            pre_m_grav, pre_m_mag = model(field_d_grav_n.cuda(), field_d_mag_n.cuda())
-            pre_m_grav, pre_m_mag = torch.sigmoid(pre_m_grav), torch.sigmoid(pre_m_mag)
-        # 3. 预测结果转物性值（核心调用）
-        # pre_m_grav = preds_to_property_tensor_normalizedsum(pre_m_grav, density_list, prob_threshold=0.1) * 1000  # 密度物性矩阵 (56,64,24)
-        # pre_m_mag = preds_to_property_tensor_normalizedsum(pre_m_mag, magnetization_list, prob_threshold=0.1)  # 磁化强度物性矩阵 (56,64,24)
-        pre_m_grav = preds_to_property_max_prob(pre_m_grav, density_list, prob_threshold=0.5) * 1000  # 密度物性矩阵 (56,64,24)
-        pre_m_mag = preds_to_property_max_prob(pre_m_mag, magnetization_list, prob_threshold=0.5)  # 磁化强度物性矩阵 (56,64,24)
-
-        # 正演计算新数据
-        # 重塑pre_m_grav和pre_m_mag为列向量（Fortran风格）
-        # 使用transpose和reshape组合模拟Fortran风格
-        total_voxels = 56 * 64 * 24  # 总体素数
-
-        # 模拟Fortran风格的重塑
-        def fortran_reshape(x):
-            # 重新排列维度以模拟Fortran风格的重塑
-            x = x.permute(2, 1, 0)  # 调整为 (24,64,56)
-            x = x.reshape(total_voxels, 1)  # 重塑为列向量
-            return x
-
-        pre_m_grav_flat = fortran_reshape(pre_m_grav)
-        pre_m_mag_flat = fortran_reshape(pre_m_mag)
-
-        # 执行矩阵乘法（使用batch矩阵乘法）
-        pre_d_grav_flat = torch.matmul(G_grav_tensor, pre_m_grav_flat.double())
-        pre_d_mag_flat = torch.matmul(G_mag_tensor, pre_m_mag_flat.double())
-
-        # 重塑回原始形状
-        pre_d_grav = pre_d_grav_flat.reshape(1, 1, yobs, xobs)
-        pre_d_mag = pre_d_mag_flat.reshape(1, 1, yobs, xobs)
-
-        # 数据拟合项损失
-        RMSE_grav = RMSE(pre_d_grav, field_d_grav[0, 0].cuda())
-        RMSE_mag = RMSE(pre_d_mag, field_d_mag[0, 0].cuda())
-        # 计算残差
-        print('重力数据RMSE Ed', RMSE_grav)
-        print('磁力数据RMSE Ed',RMSE_mag)
+        if field_d_grav is not None:
+            # 野外数据预测
+            with torch.no_grad() and torch.amp.autocast(device_type='cuda', enabled=enabled):
+                pre_m_grav, pre_m_mag = model(field_d_grav_n.cuda(), field_d_mag_n.cuda())
+                pre_m_grav, pre_m_mag = torch.sigmoid(pre_m_grav), torch.sigmoid(pre_m_mag)
+            # 3. 预测结果转物性值（核心调用）
+            # pre_m_grav = preds_to_property_tensor_normalizedsum(pre_m_grav, density_list, prob_threshold=0.1) * 1000  # 密度物性矩阵 (56,64,24)
+            # pre_m_mag = preds_to_property_tensor_normalizedsum(pre_m_mag, magnetization_list, prob_threshold=0.1)  # 磁化强度物性矩阵 (56,64,24)
+            pre_m_grav = preds_to_property_max_prob(pre_m_grav, density_list, prob_threshold=0.5) * 1000  # 密度物性矩阵 (56,64,24)
+            pre_m_mag = preds_to_property_max_prob(pre_m_mag, magnetization_list, prob_threshold=0.5)  # 磁化强度物性矩阵 (56,64,24)
+    
+            # 正演计算新数据
+            # 重塑pre_m_grav和pre_m_mag为列向量（Fortran风格）
+            # 使用transpose和reshape组合模拟Fortran风格
+            total_voxels = 56 * 64 * 24  # 总体素数
+    
+            # 模拟Fortran风格的重塑
+            def fortran_reshape(x):
+                # 重新排列维度以模拟Fortran风格的重塑
+                x = x.permute(2, 1, 0)  # 调整为 (24,64,56)
+                x = x.reshape(total_voxels, 1)  # 重塑为列向量
+                return x
+    
+            pre_m_grav_flat = fortran_reshape(pre_m_grav)
+            pre_m_mag_flat = fortran_reshape(pre_m_mag)
+    
+            # 执行矩阵乘法（使用batch矩阵乘法）
+            pre_d_grav_flat = torch.matmul(G_grav_tensor, pre_m_grav_flat.double())
+            pre_d_mag_flat = torch.matmul(G_mag_tensor, pre_m_mag_flat.double())
+    
+            # 重塑回原始形状
+            pre_d_grav = pre_d_grav_flat.reshape(1, 1, yobs, xobs)
+            pre_d_mag = pre_d_mag_flat.reshape(1, 1, yobs, xobs)
+    
+            # 数据拟合项损失
+            RMSE_grav = RMSE(pre_d_grav, field_d_grav[0, 0].cuda())
+            RMSE_mag = RMSE(pre_d_mag, field_d_mag[0, 0].cuda())
+            # 计算残差
+            print('重力数据RMSE Ed', RMSE_grav)
+            print('磁力数据RMSE Ed',RMSE_mag)
 
         for (tru_d_grav, tru_m_grav), (tru_d_mag, tru_m_mag) in tqdm(val_loader_joint, desc=f"Val Epoch {epoch}/{epochs}", total=len(val_loader_grav)):
             with torch.no_grad() and torch.amp.autocast(device_type='cuda', enabled=enabled):

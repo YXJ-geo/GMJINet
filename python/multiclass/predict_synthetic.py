@@ -298,7 +298,7 @@ if __name__ == "__main__":
 
     banner = True
 
-    filepath_nn = r'./Param_MIMOVnet_变物性数据集_注意力80.pth'
+    filepath_nn = r'../weights/Param_MIMOVnet_变物性数据集_注意力80.pth'
     net_name = "VD"
     model = MIMO_VNet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
@@ -306,7 +306,7 @@ if __name__ == "__main__":
     net_name = "VP"
     model = MIMO_VNet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
-    filepath_nn = r'./Param_MBIOVnet_变物性数据集_注意力80.pth'
+    filepath_nn = r'../weights/Param_MBIOVnet_变物性数据集_注意力80.pth'
     net_name = "XD"
     model = MBIOVnet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 

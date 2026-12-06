@@ -28,6 +28,26 @@ Check that the two kernel matrices exist (`G56x64x24_grav_Jining.mat`,
 
 ---
 
+## 0.5 Starting from the released checkpoint
+
+`weights/` contains the epoch-80 pre-trained network that the fine-tuning and prediction
+scripts load by file name, so **stage 1 (pre-training) can be skipped**:
+
+```bash
+cd python/multiclass
+python finetune_regular.py     # loads ../weights/Param_MBIOVnet_变物性数据集_注意力80.pth
+python predict_synthetic.py
+```
+
+The released pair is `Param_MBIOVnet_变物性数据集_注意力80.pth` (method) and
+`Param_MIMOVnet_变物性数据集_注意力80.pth` (baseline); see
+[`../weights/README.md`](../weights/README.md) for the loader snippet. Only the
+converged epoch is committed — the scripts that sweep the whole epoch series
+(`evaluate_testset.py`, `evaluate_dice_misfit.py`, `plot_dice_curve.py`) need the full
+1–80 trajectory, which is not distributed.
+
+---
+
 ## 1. Synthetic case (the paper's main numerical experiment)
 
 ```bash

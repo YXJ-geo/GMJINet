@@ -1,4 +1,4 @@
-# ---------- data, kernel matrices, weights: never commit ----------
+# ---------- data and kernel matrices: never commit ----------
 *.mat
 *.pth
 *.pt
@@ -15,6 +15,9 @@
 *.bln
 data/*
 !data/README.md
+
+# ... except the released pre-trained checkpoint (the only binary in this repo)
+!weights/*.pth
 
 # ---------- run outputs ----------
 runs/
