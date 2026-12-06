@@ -29,6 +29,10 @@ figures/
 !docs/images/**
 !docs/images/*.png
 
+# ... except the reproduced figures shipped with the paper results
+!results/**
+!results/**/*.png
+
 # ---------- python ----------
 __pycache__/
 *.py[cod]

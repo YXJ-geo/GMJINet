@@ -21,6 +21,7 @@ What is included:
 * supervised **multiclass pre-training**,
 * **physics-constrained fine-tuning** with forward-operator data misfit,
 * prediction and figure scripts (2-D sections and 3-D model views),
+* the reproduced figures and metrics of the synthetic case ([`results/`](results/README.md)),
 * the MATLAB code for property-model generation, kernel matrices and forward modelling
   (i.e. how the synthetic datasets are built).
 
@@ -87,6 +88,7 @@ Details: [`docs/method.md`](docs/method.md).
 ├── docs/                    # method, data format, reproduction notes
 ├── data/                    # placeholder: where to put datasets (nothing is committed)
 ├── weights/                 # released pre-trained checkpoint (the only binary here)
+├── results/                 # reproduced figures + metrics (see results/README.md)
 ├── requirements.txt
 ├── LICENSE                  # MIT
 └── CITATION.cff
@@ -181,6 +183,21 @@ the original experiments.
 
 A step-by-step mapping from paper figures to scripts is in
 [`docs/reproduction.md`](docs/reproduction.md).
+
+### Reproduced results
+
+[`results/`](results/README.md) holds the figures and metrics produced by this code on the
+synthetic case, for the four variants:
+
+| Variant | Consistent Dice | Density Dice | Magnetization Dice | Gravity misfit (mGal) | Magnetic misfit (nT) |
+|---|---|---|---|---|---|
+| `D`  (pre-trained MBIOVnet)        | 0.7076 | 0.6864 | 0.7490 | 0.5668 | 135.9287 |
+| `P`  (physics-fine-tuned MBIOVnet) | 0.7330 | 0.7084 | 0.7689 | 0.2359 | 82.6437 |
+| `VD` (pre-trained MIMO_VNet)       | 0.5538 | 0.5833 | 0.6584 | 0.4683 | 212.9611 |
+| `VP` (fine-tuned MIMO_VNet)        | 0.5063 | 0.5784 | 0.6913 | 0.2453 | 88.1736 |
+
+`D` and `P` correspond to the D-GMJINet and P-GMJINet rows of Table 1 in the manuscript
+(see [`results/README.md`](results/README.md) for the side-by-side comparison).
 
 ---
 
