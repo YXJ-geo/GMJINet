@@ -100,18 +100,17 @@ the script (`filepath_nn` near the top) — point it at the `.pth` produced by s
 
 ---
 
-## 3. Baselines and ablations
+## 3. Ablations
 
-| Comparison | How |
+| Variant | How |
 |---|---|
 | MIMO_VNet instead of MBIOVnet | `finetune_regular_vnet.py` (instantiates `MIMO_VNet`; the file name follows the original experiment) |
 | single-input network | `train_pretrain_single_input.py` |
 | open (continuous) properties | `finetune_open_properties.py` |
-| cross-gradient CG | `matlab/baselines/ccg/main_CG.m` |
 
-The MATLAB baseline expects the same kernel matrices and model files as the deep-learning
-pipeline, and writes its inverted models to the working directory. The Gramian-constraint
-and FCM comparisons are not part of this repository.
+The traditional joint-inversion comparisons reported in the paper (cross-gradient CG,
+Gramian, FCM) are **not** part of this repository: only the deep-learning method is
+released.
 
 ---
 

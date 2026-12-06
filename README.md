@@ -18,13 +18,13 @@ research code, cleaned up so that the experiments can be inspected and re-run.
 
 What is included:
 
-* network definitions (MBIOVnet and the baselines used for comparison),
+* network definitions (MBIOVnet and the baseline network used for comparison),
 * the converged pre-trained checkpoint the scripts load (`weights/`, ~35 MB),
 * supervised **multiclass pre-training**,
 * **physics-constrained fine-tuning** with forward-operator data misfit,
 * prediction / evaluation / figure scripts,
-* the MATLAB code for model generation, kernel matrices, forward modelling, and the
-  cross-gradient joint-inversion baseline.
+* the MATLAB code for property-model generation, kernel matrices and forward modelling
+  (i.e. how the synthetic datasets are built).
 
 What is **not** included, and why:
 
@@ -32,7 +32,7 @@ What is **not** included, and why:
 |---|---|
 | Synthetic datasets (~132 GB, 3.4 M files) and kernel matrices (~0.6–2.4 GB each) | Too large for git; regenerated exactly by the MATLAB code here (see `docs/data_format.md`) |
 | The full 1–80 epoch checkpoint series (~1.75 GB) and the fine-tuned field weights | Only the converged checkpoint is committed — see [`weights/`](weights/README.md); the trajectory is available on request |
-| Gramian-constraint and FCM baseline codes | Not released; the comparison results are reported in the manuscript |
+| All traditional joint-inversion baselines (cross-gradient CG, Gramian, FCM) | Only the deep-learning method is open-sourced; the comparison results are reported in the manuscript |
 | Field data from the Jining (济宁) and Galinge (尕林格) surveys | Survey data are not ours to redistribute |
 | Manuscript, response letters, review reports | Unpublished material |
 
@@ -94,8 +94,7 @@ Details: [`docs/method.md`](docs/method.md).
 ├── matlab/
 │   ├── kernel_matrix/       # gravity / magnetic kernel matrices G (56×64×24, 64×48×32)
 │   ├── forward/             # d = G·m for random-walk, cuboid, regular, single-property sets
-│   ├── field_preprocess/    # Surfer .grd → .mat, reduction to the pole, vertical derivative
-│   └── baselines/           # traditional joint inversion: ccg/ (cross-gradient + CG)
+│   └── field_preprocess/    # Surfer .grd → .mat, reduction to the pole, vertical derivative
 ├── docs/                    # method, data format, reproduction notes
 ├── data/                    # placeholder: where to put datasets (nothing is committed)
 ├── weights/                 # released pre-trained checkpoint (the only binary here)
@@ -122,8 +121,8 @@ PyTorch with CUDA is assumed (`torch.cuda.amp` is used); the scripts also run on
 but are far too slow for a full experiment. A GPU with ≥ 8 GB is realistic for the
 56 × 64 × 24 configuration (kernel matrices are held in GPU memory as `float64`).
 
-MATLAB (≥ R2020a) is only needed to regenerate synthetic data or run the traditional
-baselines; PyTorch alone is enough to train and invert if datasets are provided.
+MATLAB (≥ R2020a) is only needed to regenerate synthetic data; PyTorch alone is enough
+to train and invert if datasets are provided.
 
 ---
 
