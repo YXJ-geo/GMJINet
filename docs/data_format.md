@@ -41,8 +41,7 @@ KernelMatrix_Magnetic_Jining.m    % G for magnetics, I = 90°, D = 0°
 
 The current paper geometry: `nx = 56`, `ny = 64`, `nz = 24`, cube edge 300 m
 (area 16.8 × 19.2 × 7.2 km), observation surface `z = -0.1 m`, padding 3 cells.
-The `*_64x48*.m` scripts are the older 64 × 48 × 32 geometry kept for the earlier
-experiments.
+Only this geometry is used by the released code.
 
 Output: `G56x64x24_grav_Jining.mat` / `G56x64x24_deltaT_I90_D0_Jining.mat`
 (≈ 0.6–2.4 GB each), stored as **HDF5** containers, single variable `G`.
@@ -92,12 +91,14 @@ data56x64_Jining_den0.6mag27(I90_D0,rand32x16x105_diff,0.75)
 
 Datasets referenced by the scripts:
 
-| Dataset | Samples (tra / val) | Role |
+| Dataset | Samples (tra / val / test) | Role |
 |---|---|---|
-| `data56x64_Jining_multibodyCB` | 17,920 / 7,680 | regular multi-body (cuboid) set |
-| `data56x64_Jining_singlebodyRW160` | 17,920 / 7,680 | single-body random walk |
-| `data56x64_Jining_den0.6mag27(I90_D0,rand32x16x105_diff)` | 35,840 / 15,360 | main training set |
-| `data64x48_den0.4mag20(I90_D0,rand32x16x105_same,0.8)` | 13,440 / 5,760 | older 64 × 48 geometry |
+| `data56x64_Jining_multibodyCB` | 17,920 / 7,680 / 3,200 | multi-body (cuboid) models, used for pre-training |
+| `data56x64_Jining_singlebodyRW160` | 17,920 / 7,680 / — | single-body random-walk models, used for pre-training |
+
+These are the two datasets the released scripts read, and they are the two archived on
+Zenodo. Other dataset variants generated during the study are not referenced by this
+code and are not distributed.
 
 ---
 
