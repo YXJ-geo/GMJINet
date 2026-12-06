@@ -2,8 +2,8 @@ clc
 clear
 close all
 %% Grid definition
-% Subsurface divided into 16 x 32 x 32 cubes of 50 m
-% Z0 = -0.1 m avoids a singularity; magnetic grid 32 x 32 with 50 m spacing
+% Grid: nsx x nsy x nbz cells with lenx/leny/lenz spacing
+% Observation level Z0 = -0.1 m; data are computed on the observation grid
 nsx = 56; 
 nsy = 64; 
 nbz = 24;

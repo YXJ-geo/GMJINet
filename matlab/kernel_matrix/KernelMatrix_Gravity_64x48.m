@@ -3,7 +3,7 @@ clear
 close all
 
 %% Grid definition
-% For convenience, the subsurface was evenly divided into 16 x 32 x 32 = 16,384 cubes with 50 m sides
+% Grid: nsx x nsy x nbz cells with lenx/leny/lenz spacing
 %
 nsx = 64; 
 nsy = 48; 
