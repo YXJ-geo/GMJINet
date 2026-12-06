@@ -184,7 +184,7 @@ A step-by-step mapping from paper figures to scripts is in
 ### Reproduced results
 
 [`results/`](results/README.md) holds the figures and metrics produced by this code on the
-synthetic case, for the four variants:
+synthetic case, for the two variants:
 
 | Variant | Consistent Dice | Density Dice | Magnetization Dice | Gravity misfit (mGal) | Magnetic misfit (nT) |
 |---|---|---|---|---|---|
