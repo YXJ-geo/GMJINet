@@ -7,7 +7,7 @@ _WEIGHTS = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
                       '..', '..', 'weights')
 import torch
 import time
-from MBIOVnet import *
+from GMJINet import *
 from Methods import *
 import scipy.io as scio
 import h5py
@@ -123,7 +123,7 @@ w1m, w2m, w3m, w4m = 1, 1e2, 1e2, 1e1
 w1g, w2g, w3g, w4g = 1, 25, 1, 1e-2
 w1m, w2m, w3m, w4m = 1, 25e2, 1e2, 1e1
 
-model = MBIOVnet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
+model = GMJINet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 model.load_state_dict(torch.load(filepath_nn_params, map_location='cpu'))
 
 for m in model.modules():

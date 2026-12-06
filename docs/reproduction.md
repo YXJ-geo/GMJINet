@@ -105,7 +105,7 @@ itself). If you are reproducing one specific figure, this is the mapping by cont
 
 | Content | Script |
 |---|---|
-| network architecture, feature decoupling | `python/multiclass/MBIOVnet.py` (no figure) |
+| network architecture, feature decoupling | `python/multiclass/GMJINet.py` (no figure) |
 | synthetic inversion results: 2-D sections, 3-D model views | `predict_synthetic.py` |
 | observed / predicted anomalies and residuals | `predict_synthetic.py` (contour maps) |
 

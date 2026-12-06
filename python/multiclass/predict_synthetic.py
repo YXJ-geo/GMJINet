@@ -12,7 +12,7 @@ from Methods import *
 import h5py
 import os
 import torch.backends.cudnn as cudnn
-from MBIOVnet import *
+from GMJINet import *
 
 seed = 42
 
@@ -202,11 +202,11 @@ if __name__ == "__main__":
     if variant == 'P':
         filepath_nn = _WEIGHTS + r'/finetuned_gmjinet.pth'
         net_name = 'XP'
-        model = MBIOVnet(nla='none', num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
+        model = GMJINet(nla='none', num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
     else:
         filepath_nn = _WEIGHTS + r'/pretrained_gmjinet.pth'
         net_name = 'XD'
-        model = MBIOVnet(nla='none', num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
+        model = GMJINet(nla='none', num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
     model.load_state_dict(torch.load(filepath_nn, map_location='cpu'))
 

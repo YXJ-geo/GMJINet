@@ -8,7 +8,7 @@ import h5py
 import random
 
 import torch.backends.cudnn as cudnn
-from MBIOVnet import *
+from GMJINet import *
 import matplotlib as mpl
 from  torch.cuda.amp import autocast
 from Methods import *

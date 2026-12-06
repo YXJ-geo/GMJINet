@@ -16,7 +16,7 @@ from tqdm import tqdm
 from torchsummary import summary
 from torch.cuda.amp import autocast, GradScaler
 
-from MBIOVnet import *
+from GMJINet import *
 
 from MakeDataset import MakeDataset
 from Methods import *
@@ -326,7 +326,7 @@ if __name__ == '__main__':
     edt = time.time()
     print('__Done__{}s'.format(edt - stt))
 
-    model = MBIOVnet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
+    model = GMJINet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
     model.cuda()
 
     lossfn = stable_dice_bce_loss

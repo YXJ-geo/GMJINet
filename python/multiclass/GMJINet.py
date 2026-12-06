@@ -339,9 +339,9 @@ class Task2Decoder(nn.Module):
         out = self.output32(out)
         return out
 
-class MBIOVnet(nn.Module):
+class GMJINet(nn.Module):
     def __init__(self, elu=True, nla="softmax",num_classes_grav=5, num_classes_mag=5):
-        super(MBIOVnet, self).__init__()
+        super(GMJINet, self).__init__()
         self.task1encoder = Task1Encoder()
         self.task2encoder = Task2Encoder()
         self.shared_encoder = SharedEncoder()

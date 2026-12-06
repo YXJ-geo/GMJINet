@@ -32,9 +32,9 @@ in the table.
 
 ```python
 import torch
-from MBIOVnet import MBIOVnet
+from GMJINet import GMJINet
 
-model = MBIOVnet(nla='none', num_classes_grav=5, num_classes_mag=5)
+model = GMJINet(nla='none', num_classes_grav=5, num_classes_mag=5)
 model.load_state_dict(torch.load('weights/finetuned_gmjinet.pth', map_location='cpu'))
 model.eval()
 ```

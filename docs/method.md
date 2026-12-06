@@ -24,7 +24,7 @@ thresholds (`w_grav`, `w_mag`) are set per experiment.
 
 ---
 
-## 2. Network — `MBIOVnet` (`MBIOVnet.py`)
+## 2. Network — `GMJINet` (`GMJINet.py`)
 
 The 2-D anomaly grids are promoted to 3-D by treating the survey as a thin slab:
 `InputFusion` / `InputTransition` upsample the two `(64, 56)` maps along `z` and apply a
