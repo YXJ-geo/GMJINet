@@ -88,9 +88,9 @@ L      = 0.5·(L_grav + L_mag)
 | Term | Implementation |
 |---|---|
 | `L_data` | `RMSE` between the observed grid and `G·m̂` computed with the kernel matrix on GPU (`pre_d = G @ vec_F(m̂)`, both normalised with the training-set mean/std) |
-| `L_struct` | `1 − Dice(soft_mask_grav, soft_mask_mag)`: a differentiable soft mask `σ((m̂ − w)·T − 5)` replaces the hard threshold, then a soft Dice measures structural agreement between the two recovered models |
+| `L_consistency` | `1 − Dice(soft_mask_grav, soft_mask_mag)`: a differentiable soft mask `σ((m̂ − w)·T − 5)` replaces the hard threshold, then a soft Dice measures structural agreement between the two recovered models |
 | `L_smooth` | `body_smooth_loss` — smoothness inside the recovered bodies |
-| `L_depth` | depth weighting, `1/z^{3/2}` for gravity and `1/z^{1}` for magnetics |
+| `L_depth` | depth weighting, `1/z^{2/2}` for gravity and `1/z^{3/2}` for magnetics |
 | annealing | `w2g`, `w2m` decay linearly from their initial values to `model_weight_final` over the run, so structural agreement dominates early and data fit late |
 
 Fine-tuning can run for many thousands of epochs (up to ~12 000 in the paper runs), so
