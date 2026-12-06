@@ -23,9 +23,6 @@ Two practical limits, both measured on the released data:
 * **RAM.** `train_pretrain.py` loads the full training and validation sets into memory
   before the first epoch: peak ≈ 90 GB. Use a 128 GB machine, or reduce the sample counts
   in the script. Fine-tuning (`finetune_*.py`) and prediction need only a few GB.
-* **Display.** All scripts default to the `Agg` backend and write PNGs without opening
-  windows, so they work over SSH and on HPC nodes. Set `MPLBACKEND=Qt5Agg` if you do want
-  interactive windows.
 
 ```bash
 export DL_DATA_ROOT=/data/DL_Inversion/Forward_modeling
@@ -91,8 +88,8 @@ the environment variable `GMJINET_VARIANT` (`D` default, or `P`).
 
 ## 2. What is not released
 
-The traditional joint-inversion comparisons reported in the paper (cross-gradient CG,
-Gramian, FCM) are **not** part of this repository: only the deep-learning method is
+The traditional and other network-based joint-inversion baselines  reported in the paper (Gramian, FCM, VNet) 
+are **not** part of this repository: only the GMJINet methods are
 released. Neither is the survey-data branch (field fine-tuning, field prediction, grid/RTP
 preprocessing).
 
