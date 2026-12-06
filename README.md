@@ -17,7 +17,7 @@ research code, cleaned up so that the experiments can be inspected and re-run.
 What is included:
 
 * the network definition (`GMJINet`),
-* the two checkpoints the scripts load (`weights/`, ~44 MB),
+* the two checkpoints the scripts load (`weights/pretrained_gmjinet.pth`, `weights/finetuned_gmjinet.pth`, ~44 MB),
 * supervised **multiclass pre-training**,
 * **physics-constrained fine-tuning** with forward-operator data misfit,
 * prediction and figure scripts (2-D sections and 3-D model views),
