@@ -117,6 +117,14 @@ PyTorch with CUDA is assumed (`torch.cuda.amp` is used); the scripts also run on
 but are far too slow for a full experiment. A GPU with ≥ 8 GB is realistic for the
 56 × 64 × 24 configuration (kernel matrices are held in GPU memory as `float64`).
 
+**Memory:** the pre-training script loads the whole training and validation set into RAM
+before the first epoch — measured peak ≈ 90 GB with the released datasets. Use a machine
+with 128 GB, or reduce the number of samples in `train_pretrain.py`. Fine-tuning and
+prediction need only a few GB.
+
+**Display:** scripts default to the non-interactive `Agg` backend so they run on headless
+machines and HPC nodes. Set `MPLBACKEND=Qt5Agg` to get interactive figure windows.
+
 MATLAB (≥ R2020a) is only needed to regenerate synthetic data; PyTorch alone is enough
 to train and invert if datasets are provided.
 
@@ -129,7 +137,8 @@ Datasets and kernel matrices are **not** in the repository — they are archived
 > **GMJINet — synthetic datasets and kernel matrices**
 > Zenodo, DOI: <https://doi.org/10.5281/zenodo.XXXXXXX>
 > <!-- replace XXXXXXX with the real record id after publishing -->
-> ≈ 4.4 GB (108 800 `.mat` samples + 2 kernel matrices); unpack into one directory.
+> ≈ 4.5 GB in five `.tar` archives (108 800 `.mat` samples + 2 kernel matrices); unpack
+> into one directory.
 
 One environment variable points the code at that directory (its default reproduces the
 original relative layout, so nothing has to be edited):

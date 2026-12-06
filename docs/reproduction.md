@@ -18,6 +18,15 @@ line above, following <https://pytorch.org/get-started/locally/>.
 Tested with Python 3.9 and a single CUDA GPU. If you only have CPU, everything runs but
 the fine-tuning stage is impractical.
 
+Two practical limits, both measured on the released data:
+
+* **RAM.** `train_pretrain.py` loads the full training and validation sets into memory
+  before the first epoch: peak ≈ 90 GB. Use a 128 GB machine, or reduce the sample counts
+  in the script. Fine-tuning (`finetune_*.py`) and prediction need only a few GB.
+* **Display.** All scripts default to the `Agg` backend and write PNGs without opening
+  windows, so they work over SSH and on HPC nodes. Set `MPLBACKEND=Qt5Agg` if you do want
+  interactive windows.
+
 ```bash
 export DL_DATA_ROOT=/data/DL_Inversion/Forward_modeling
 ```
