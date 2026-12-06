@@ -310,13 +310,14 @@ if __name__ == "__main__":
     net_name = "XD"
     model = MBIOVnet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
-    # # 迁移学习
-    # filepath_nn = _WEIGHTS + r'/合成_迁移微调REGS-newcenter.pth'
+    # # 迁移学习（physics-constrained）—— 这一组权重复现论文 Table 1 的 P-GMJINet 行
+    # # 取消下面三行注释、同时注释掉上面的 "XD" 三行即可
+    # filepath_nn = _WEIGHTS + r'/合成_迁移微调REGS-2000-25w2.pth'
     # net_name = "XP"
     # model = MBIOVnet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
-    # # 迁移学习
-    # filepath_nn = r'./合成_迁移微调REGS.pth'
+    # # 早期一次微调（未收录进 weights/，仅用于对照）
+    # filepath_nn = _WEIGHTS + r'/合成_迁移微调REGS.pth'
     # net_name = "XP"
     # model = MBIOVnet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
