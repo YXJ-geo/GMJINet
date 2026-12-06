@@ -17,10 +17,10 @@ research code, cleaned up so that the experiments can be inspected and re-run.
 What is included:
 
 * network definitions (MBIOVnet and the baseline network used for comparison),
-* the converged pre-trained checkpoint the scripts load (`weights/`, ~35 MB),
+* the checkpoints the scripts load (`weights/`, ~71 MB),
 * supervised **multiclass pre-training**,
 * **physics-constrained fine-tuning** with forward-operator data misfit,
-* prediction / evaluation / figure scripts,
+* prediction and figure scripts (2-D sections and 3-D model views),
 * the MATLAB code for property-model generation, kernel matrices and forward modelling
   (i.e. how the synthetic datasets are built).
 
@@ -29,9 +29,9 @@ What is **not** included, and why:
 | Excluded | Why |
 |---|---|
 | Synthetic datasets (~132 GB, 3.4 M files) and kernel matrices (~0.6–2.4 GB each) | Too large for git; regenerated exactly by the MATLAB code here (see `docs/data_format.md`) |
-| The full 1–80 epoch checkpoint series (~1.75 GB) and the fine-tuned weights | Only the converged checkpoint is committed — see [`weights/`](weights/README.md); the trajectory is available on request |
+| The full 1–80 epoch checkpoint series (~1.75 GB) | Only the converged checkpoints are committed — see [`weights/`](weights/README.md); the trajectory is available on request |
 | All traditional joint-inversion baselines (cross-gradient CG, Gramian, FCM) | Only the deep-learning method is open-sourced; the comparison results are reported in the manuscript |
-| Field survey data (Jining Jining, Galinge Galinge) and the survey-specific scripts (field fine-tuning, field prediction, grid/RTP preprocessing) | Survey data are not ours to redistribute |
+| Field survey data (Jining, Galinge) and the survey-specific scripts (field fine-tuning, field prediction, grid/RTP preprocessing) | Survey data are not ours to redistribute |
 | Manuscript, response letters, review reports | Unpublished material |
 
 ---
@@ -76,12 +76,8 @@ Details: [`docs/method.md`](docs/method.md).
 │   │   ├── train_pretrain_single_input.py pre-training of the MIMO_VNet baseline
 │   │   ├── finetune_regular.py            physics fine-tuning, regular models
 │   │   ├── finetune_regular_vnet.py       same, with the MIMO_VNet baseline network
-│   │   ├── predict_synthetic.py           synthetic-case inversion + figures
-│   │   ├── evaluate_testset.py            Dice / RMSE on held-out test sets
-│   │   ├── evaluate_dice_misfit.py        Dice-vs-misfit trade-off curves
-│   │   ├── gen_regular_models.py          build regular synthetic models
-│   │   ├── gen_cb_rw_model.py             build cuboid / random-walk models
-│   │   └── plot_*.py, heat_map.py, point_cloud.py, triangle_map.py
+│   │   ├── predict_synthetic.py           inversion + 2-D/3-D model and data figures
+│   │   └── gen_cb_rw_model.py             build cuboid / random-walk models
 │   └── synthetic_models/    # generator for 3-D property models (.dat)
 │       ├── Random_walk.py, Random_walk_type.py, Regrand.py, Partials.py
 │       └── generate_models.py
@@ -97,8 +93,7 @@ Details: [`docs/method.md`](docs/method.md).
 ```
 
 Script naming convention: `train_*` trains, `finetune_*` adapts a pre-trained model
-to a target survey, `predict_*` inverts and plots, `evaluate_*` computes metrics,
-`gen_*` builds synthetic models.
+to a target survey, `predict_*` inverts and plots, `gen_*` builds synthetic models.
 
 ---
 
@@ -171,12 +166,9 @@ python train_pretrain.py
 # 2) physics-constrained fine-tuning on a synthetic target
 python finetune_regular.py        # regular-model test set
 
-# 3) inversion and figures
-python predict_synthetic.py
-
-# 4) metrics
-python evaluate_testset.py
-python evaluate_dice_misfit.py
+# 3) inversion, metrics and 2-D/3-D figures
+python predict_synthetic.py          # variant D (default)
+GMJINET_VARIANT=P python predict_synthetic.py   # variant P
 ```
 
 **Skipping stage 1.** `weights/` ships the epoch-80 pre-trained network, and the
@@ -197,8 +189,9 @@ A step-by-step mapping from paper figures to scripts is in
 * **This is research code, not a library.** Scripts carry hard-coded experiment
   settings (grid size, class lists, loss weights) near the top of each file; the values
   are the ones used for the manuscript. Expect to edit them to try your own setting.
-* **Comments are largely in Chinese**, as in the original files. The pipeline logic is
-  English-named throughout.
+* **Optional metric plots are not included.** The repository keeps the synthetic
+  model/data figures (2-D sections, 3-D views); Dice/misfit curve plotting is not
+  distributed.
 * **No absolute paths.** The only local-data references are the two environment
   variables above.
 * **Not tested outside the authors' environment.** The scripts are released exactly as

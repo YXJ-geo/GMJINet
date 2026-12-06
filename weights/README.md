@@ -6,20 +6,20 @@ kernel matrices are not distributed.
 
 | File | Stage | Architecture | Size | Produced by | Loaded by |
 |---|---|---|---|---|---|
-| `pretrained_mbiovnet_ep80.pth` | pre-trained (epoch 80) | `MBIOVnet(nla='none', 5, 5)` | 21.9 MB | `train_pretrain.py` | `finetune_regular.py`, `finetune_regular_vnet.py`, `predict_synthetic.py` (default branch), `gen_regular_models.py` |
-| `pretrained_mimovnet_ep80.pth` | pre-trained (epoch 80), baseline | `MIMO_VNet(nla='none', 5, 5)` | 13.4 MB | `train_pretrain.py` | `finetune_regular_vnet.py`, `predict_synthetic.py` (baseline branch) |
-| `finetuned_synthetic_2000_25w2.pth` | physics-fine-tuned on synthetic models | `MBIOVnet(nla='none', 5, 5)` | 21.9 MB | `finetune_regular.py` | `predict_synthetic.py` (physics branch) — reproduces Table 1, P-GMJINet |
-| `finetuned_synthetic_newcenter.pth` | physics-fine-tuned, later run | `MBIOVnet(nla='none', 5, 5)` | 21.9 MB | `finetune_regular.py` | `gen_regular_models.py` |
-| `finetuned_synthetic_vnet.pth` | physics-fine-tuned, baseline network | `MIMO_VNet(nla='none', 5, 5)` | 13.4 MB | `finetune_regular_vnet.py` | `predict_synthetic.py` (VNet branch) |
+| `pretrained_mbiovnet_ep80.pth` | pre-trained (epoch 80) | `MBIOVnet(nla='none', 5, 5)` | 21.9 MB | `train_pretrain.py` | `finetune_regular.py`, `finetune_regular_vnet.py`, `predict_synthetic.py` (variant `D`) |
+| `pretrained_mimovnet_ep80.pth` | pre-trained (epoch 80), baseline | `MIMO_VNet(nla='none', 5, 5)` | 13.4 MB | `train_pretrain_single_input.py` | `finetune_regular_vnet.py`, `predict_synthetic.py` (variant `VD`) |
+| `finetuned_synthetic_2000_25w2.pth` | physics-fine-tuned on synthetic models | `MBIOVnet(nla='none', 5, 5)` | 21.9 MB | `finetune_regular.py` | `predict_synthetic.py` (variant `P`) — reproduces Table 1, P-GMJINet |
+| `finetuned_synthetic_vnet.pth` | physics-fine-tuned, baseline network | `MIMO_VNet(nla='none', 5, 5)` | 13.4 MB | `finetune_regular_vnet.py` | `predict_synthetic.py` (variant `VP`) |
 
-All five were verified to load with `load_state_dict` against this repository's network
+All four were verified to load with `load_state_dict` against this repository's network
 definitions (323 parameter tensors for `MBIOVnet`, 172 for `MIMO_VNet`).
 
 ## Reproducing the paper's synthetic-table rows
 
 The paper's Table 1 (partially homologous model combination) is reproduced by
 `python/multiclass/predict_synthetic.py`, which builds the synthetic model and the noisy
-anomalies internally (noise seeds 1 and 2, 1 % of the maximum amplitude).
+anomalies internally (noise seeds 1 and 2, 1 % of the maximum amplitude). Select the row
+with the environment variable `GMJINET_VARIANT`: `D` (default), `P`, `VD` or `VP`.
 
 | Row | Weight to use | Dice: consistent | Dice: density | Dice: magnetization | Gravity misfit (mGal) | Magnetic misfit (nT) |
 |---|---|---|---|---|---|---|

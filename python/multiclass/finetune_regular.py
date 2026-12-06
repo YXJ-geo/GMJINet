@@ -36,7 +36,7 @@ mpl.use(_os.environ.get('MPLBACKEND', 'Agg'))
 
 filepath_nn_params = _WEIGHTS + r'/pretrained_mbiovnet_ep80.pth'
 
-filepath_nn_params_save = r'./finetuned_synthetic_newcenter.pth'
+filepath_nn_params_save = r'./finetuned_synthetic_2000_25w2.pth'
 
 filepath_kernel_grav = _DATA_ROOT + r'/Generate_kernelmatrix/G56x64x24_grav_Jining.mat'
 filepath_kernel_mag = _DATA_ROOT + r'/Generate_kernelmatrix/G56x64x24_deltaT_I90_D0_Jining.mat'

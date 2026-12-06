@@ -196,17 +196,27 @@ if __name__ == "__main__":
 
     banner = True
 
-    filepath_nn = _WEIGHTS + r'/pretrained_mimovnet_ep80.pth'
-    net_name = "VD"
-    model = MIMO_VNet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
+    # Table 1 rows: D = pre-trained MBIOVnet (D-GMJINet), P = physics-fine-tuned
+    # MBIOVnet (P-GMJINet), VD / VP = MIMO_VNet baseline. Override with
+    # GMJINET_VARIANT=P (default is D).
+    variant = os.environ.get('GMJINET_VARIANT', 'D').upper()
 
-    filepath_nn = _WEIGHTS + r'/finetuned_synthetic_vnet.pth'
-    net_name = "VP"
-    model = MIMO_VNet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
-
-    filepath_nn = _WEIGHTS + r'/pretrained_mbiovnet_ep80.pth'
-    net_name = "XD"
-    model = MBIOVnet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
+    if variant == 'P':
+        filepath_nn = _WEIGHTS + r'/finetuned_synthetic_2000_25w2.pth'
+        net_name = 'XP'
+        model = MBIOVnet(nla='none', num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
+    elif variant == 'VD':
+        filepath_nn = _WEIGHTS + r'/pretrained_mimovnet_ep80.pth'
+        net_name = 'VD'
+        model = MIMO_VNet(nla='none', num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
+    elif variant == 'VP':
+        filepath_nn = _WEIGHTS + r'/finetuned_synthetic_vnet.pth'
+        net_name = 'VP'
+        model = MIMO_VNet(nla='none', num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
+    else:
+        filepath_nn = _WEIGHTS + r'/pretrained_mbiovnet_ep80.pth'
+        net_name = 'XD'
+        model = MBIOVnet(nla='none', num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
     model.load_state_dict(torch.load(filepath_nn, map_location='cpu'))
 

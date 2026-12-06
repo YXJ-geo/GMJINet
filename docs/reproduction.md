@@ -47,12 +47,10 @@ python finetune_regular.py     # loads <repo>/weights/pretrained_mbiovnet_ep80.p
 python predict_synthetic.py
 ```
 
-The released pair is `pretrained_mbiovnet_ep80.pth` (method) and
+The released weights are `pretrained_mbiovnet_ep80.pth` (method) and
 `pretrained_mimovnet_ep80.pth` (baseline); see
 [`../weights/README.md`](../weights/README.md) for the loader snippet. Only the
-converged epoch is committed — the scripts that sweep the whole epoch series
-(`evaluate_testset.py`, `evaluate_dice_misfit.py`, `plot_dice_curve.py`) need the full
-1–80 trajectory, which is not distributed.
+converged checkpoints are committed, not the full 1–80 epoch trajectory.
 
 ---
 
@@ -84,12 +82,11 @@ Back in Python:
 cd python/multiclass
 python train_pretrain.py        # stage 1: multiclass pre-training
 python finetune_regular.py      # stage 2: physics fine-tuning on regular models
-python predict_synthetic.py     # inversion, cross-plots, depth slices
-python evaluate_testset.py      # Dice / RMSE / R² / MAE on the held-out splits
+python predict_synthetic.py     # inversion, 2-D sections, 3-D views, data/residual maps
 ```
 
-`evaluate_dice_misfit.py` produces the Dice-vs-data-misfit curves used to argue the
-trade-off; `plot_dice_curve.py` and `plot_dice_misfit_curve.py` render them.
+`predict_synthetic.py` prints the Dice and misfit values of Table 1. Select the row with
+the environment variable `GMJINET_VARIANT` (`D` default, `P`, `VD`, `VP`).
 
 ---
 
@@ -115,10 +112,10 @@ itself). If you are reproducing one specific figure, this is the mapping by cont
 | Content | Script |
 |---|---|
 | network architecture, feature decoupling | `python/multiclass/MBIOVnet.py` (no figure) |
-| training / loss curves | `plot_loss_curve.py` |
-| Dice curves, Dice-vs-misfit trade-off | `evaluate_testset.py`, `evaluate_dice_misfit.py`, then `plot_dice_curve.py`, `plot_dice_misfit_curve.py` |
-| synthetic inversion results (slices, cross-plots) | `predict_synthetic.py` |
-| 3-D bodies, point clouds, ternary class maps | `point_cloud.py`, `triangle_map.py`, `heat_map.py` |
+| synthetic inversion results: 2-D sections, 3-D model views | `predict_synthetic.py` |
+| observed / predicted anomalies and residuals | `predict_synthetic.py` (contour maps) |
+
+Metric and loss-curve plots are not distributed.
 
 ---
 

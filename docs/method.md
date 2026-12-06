@@ -101,17 +101,18 @@ itself.
 
 ---
 
-## 5. Inversion, evaluation, figures
+## 5. Inversion and figures
 
 | Script | Output |
 |---|---|
-| `predict_synthetic.py` | inverted models, cross-plots, depth slices for synthetic cases |
-| `evaluate_testset.py`, `evaluate_dice_misfit.py` | Dice, RMSE, R², MAE; Dice-vs-misfit trade-off curves |
-| `heat_map.py`, `point_cloud.py`, `triangle_map.py` | statistical / 3-D visualisations |
-| `plot_*.py` | loss and metric curves |
+| `predict_synthetic.py` | inverted models, 2-D sections, 3-D model views, data and residual maps |
+
+Metric and loss-curve plotting is not distributed: the repository keeps the synthetic
+model/data figures only.
 
 `Methods.py` holds the shared loss functions, metrics, normalisation statistics and the
-plotting helpers (`plot_xoy`, `plot_xoy_with_border`, …) used by all of the above.
+plotting helpers (`plot_xoz_border`, `plot_yoz_border`, `Model_field_Jining`,
+`plot_contour_d_Jining_res_auto`, `plot_property_crossplot`).
 
 ---
 
