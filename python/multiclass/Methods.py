@@ -1925,13 +1925,11 @@ def plot_xoz_border(model_grav, model_mag, xline_grav, xline_mag, zend, dtype, n
     bot = (1 - hei) / 2
 
     labelfont = '15'
-    # mask1 = model_grav[xline_grav, :, 0:zend].T
-    # mask2 = model_mag[xline_mag, :, 0:zend].T
-
-    mask1 = np.concatenate([model_grav[xline_grav, :44, 0:zend].T, model_grav[xline_grav-2, 44:50, 0:zend].T], axis=1)
-    mask2 = np.concatenate([model_mag[xline_mag, :44, 0:zend].T, model_mag[xline_mag-2, 44:50, 0:zend].T], axis=1)
-    mask1 = np.concatenate([mask1, model_grav[xline_grav-3, 50:, 0:zend].T], axis=1)
-    mask2 = np.concatenate([mask2, model_mag[xline_mag-3, 50:, 0:zend].T], axis=1)
+    # 平面切片：固定 x，取整个 y-z 面
+    # （此前这里误用了三段拼接 model[x]、model[x-2]、model[x-3]，
+    #  会把剖面画成折面，深部体会被切掉；已修正为真实平面）
+    mask1 = model_grav[xline_grav, :, 0:zend].T
+    mask2 = model_mag[xline_mag, :, 0:zend].T
     w_grav = 0.15e3
     w_mag = 5
     mask1_th = mask1 > w_grav
@@ -2039,17 +2037,9 @@ def plot_xoz_border_combined(model_grav, model_mag, xline_grav, xline_mag, zend,
     labelfont = '15'
     linewid = 1.5
 
-    # mask1 = model_grav[xline_grav, :, 0:zend].T
-    # mask2 = model_mag[xline_mag, :, 0:zend].T
-
-    # mask1 = np.concatenate([model_grav[xline_grav, :42, 0:zend].T, model_grav[xline_grav-1, 42:50, 0:zend].T], axis=1)
-    # mask2 = np.concatenate([model_mag[xline_mag, :42, 0:zend].T, model_mag[xline_mag-1, 42:50, 0:zend].T], axis=1)
-    # mask1 = np.concatenate([mask1, model_grav[xline_grav-2, 50:, 0:zend].T], axis=1)
-    # mask2 = np.concatenate([mask2, model_mag[xline_mag-2, 50:, 0:zend].T], axis=1)
-    mask1 = np.concatenate([model_grav[xline_grav, :44, 0:zend].T, model_grav[xline_grav-2, 44:50, 0:zend].T], axis=1)
-    mask2 = np.concatenate([model_mag[xline_mag, :44, 0:zend].T, model_mag[xline_mag-2, 44:50, 0:zend].T], axis=1)
-    mask1 = np.concatenate([mask1, model_grav[xline_grav-3, 50:, 0:zend].T], axis=1)
-    mask2 = np.concatenate([mask2, model_mag[xline_mag-3, 50:, 0:zend].T], axis=1)
+    # 平面切片：固定 x，取整个 y-z 面（同 plot_xoz_border 的修正）
+    mask1 = model_grav[xline_grav, :, 0:zend].T
+    mask2 = model_mag[xline_mag, :, 0:zend].T
     w_grav = 0.15e3
     w_mag = 5
     mask1_th = mask1 >= w_grav
