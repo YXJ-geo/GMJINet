@@ -54,7 +54,6 @@ def run(steps, L, W, D1, D2):
         xyz.extend((cube1[:], cube2[:], cube3[:], cube4[:], cube5[:], cube6[:], cube7[:], cube8[:]))
     return xyz
 
-
 def random_walk(path, n, steps, L, W, D1, D2):
     if n == 1:
         model1 = run(steps, L, W, D1, D2)

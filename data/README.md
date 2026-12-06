@@ -71,7 +71,7 @@ Full description of every file format: [`../docs/data_format.md`](../docs/data_f
 
 ## What is not distributed
 
-* **Field survey data** (Jining 济宁, Galinge 尕林格) and the survey-processing scripts:
+* **Field survey data** (Jining Jining, Galinge Galinge) and the survey-processing scripts:
   not redistributable.
 * **The 132 GB superset** of all synthetic experiments tried during the study: only the
   two datasets used by the released pre-training script are archived.

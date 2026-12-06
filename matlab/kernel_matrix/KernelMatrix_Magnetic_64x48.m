@@ -1,49 +1,49 @@
 clc
 clear
 close all
-%% ������
-% ���¿ռ�����ʷ�Ϊ16 * 32 * 32�����������񣬵�������߳�50m
-% Ϊ��ֹ�����������ֵ���۲�߶�Z0����Ϊ-0.1m�����쳣�۲������С32 * 32���۲����50m
+%% Grid definition
+% Subsurface divided into 16 x 32 x 32 cubes of 50 m
+% Z0 = -0.1 m avoids a singularity; magnetic grid 32 x 32 with 50 m spacing
 nsx = 64; 
 nsy = 48; 
 nbz = 32;
 nx = nsx;
 ny = nsy;
-%����߳�
+% Cell size
 len = 30;
-%Z���ꡪ���۲��
+% Z coordinate of the observation points
 z = -0.1;
-%X,Y������β�������ĵ����
+% Distance between first and last cell centres along X, Y
 Xrange = [len/2 nsx*len-len/2]; 
 Yrange = [len/2 nsy*len-len/2]; 
-%X,Y,Z������ʵ����
+% True distances along X, Y, Z
 Xsrange = [0 nsx*len];
 Ysrange = [0 nsy*len];
 Zsrange = [0 nbz*len];
-%X,Y���ꡪ���۲�㣨�������ĵ㣩
+% X, Y coordinates of observation points (cell centres)
 Xobserved = linspace(Xrange(1),Xrange(2),nx);
 Yobserved = linspace(Yrange(1),Yrange(2),ny);
-%X,Y,Z���ꡪ������߽��
+% X, Y, Z coordinates of grid boundary points
 position_nsx = linspace(Xsrange(1),Xsrange(2),nsx+1);
 position_nsy = linspace(Ysrange(1),Ysrange(2),nsy+1); 
 position_nbz = linspace(Zsrange(1),Zsrange(2),nbz+1); 
 
 G = zeros(nx * ny, nsx * nsy * nbz); 
-%% �����������
-%�����Կ���Ż��ʣ�200 SI
-%��մŵ��ʦ�0��T��m/A
+%% Physical parameters
+% Ferromagnetic susceptibility: 200 SI
+% Vacuum permeability mu0 (T m / A)
 miu0 = 4 * pi * 10 ^ (-7);
-%�ܴų���ǣ�I=90����ֱ�Ż���
+% Total field inclination I = 90 deg (vertical magnetization)
 I = 90;
-%�ܴų�ƫ�ǣ�D=0���ܴŻ�ǿ�ȷ���ָ��شű�����
+% Total field declination D = 0; magnetization points to geomagnetic north
 D = 0;
-%������ʣ��Ӱ�죺I=I0��D=D0
-%�ش���ǣ�I0
+% No remanence: I = I0, D = D0
+% Geomagnetic inclination I0
 I0 = I;
-%�ش�ƫ�ǣ�D0
+% Geomagnetic declination D0
 D0 = D;
-%L��M->HaxͶӰ��M��M->HayͶӰ��N��M->ZaͶӰ
-%ע��Ƕ��뻡���ƵĻ��㣡������
+% L: M->Hax; M: M->Hay; N: M->Za projections
+% Note: degrees vs radians
 L = cosd(I) * cosd(D);
 M = cosd(I) * sind(D);
 N = sind(I);
@@ -57,7 +57,7 @@ K3 = L0 * M + L * M0;
 K4 = L0 * L;
 K5 = M0 * M;
 K6 = -N0 * N;
-%% ����G
+%% Compute G
 tic
 for i1 = 1:nx
     for i2 = 1:ny
@@ -86,7 +86,7 @@ for i1 = 1:nx
                     
                     dz1 = z - z1;
                     dz2 = z - z2;
-                    %������Ԫ��8���ǵ����۲�����
+% Distances from the 8 cell corners to the observation points
                     r111 = sqrt(dx1 ^ 2 + dy1 ^ 2 + dz1 ^ 2); %m
                     r112 = sqrt(dx1 ^ 2 + dy1 ^ 2 + dz2 ^ 2);
                     r121 = sqrt(dx1 ^ 2 + dy2 ^ 2 + dz1 ^ 2);
@@ -95,7 +95,7 @@ for i1 = 1:nx
                     r212 = sqrt(dx2 ^ 2 + dy1 ^ 2 + dz2 ^ 2);
                     r221 = sqrt(dx2 ^ 2 + dy2 ^ 2 + dz1 ^ 2);
                     r222 = sqrt(dx2 ^ 2 + dy2 ^ 2 + dz2 ^ 2);
-                    %G���㹫ʽ
+% G formula
                     term_111 = -1 * (K1 * log(r111 + dx1) + K2 * log(r111 + dy1) + K3 * log(r111 + dz1)...
                                + K4 * atan(dx1 * dy1/(dx1 ^ 2 + r111 * dz1 + dz1 ^ 2))...
                                + K5 * atan(dx1 * dy1/(dy1 ^ 2 + r111 * dz1 + dz1 ^ 2))... 

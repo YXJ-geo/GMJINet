@@ -1,7 +1,7 @@
 clc;
 clear;
 close all;
-%% �������ã���z_type����Ȳ㣬ÿ����Ȳ���rand_type_perlayer�����ͬԴģ�ͺ�rand_type_part_perlayer�ֲ���ͬԴģ�ͣ���rand_type + rand_type_part������������ÿ����������7 * 15��ѵ��������
+%% Parameters: z_type depth layers; rand_type_perlayer random and rand_type_part_perlayer partially homologous models per layer; 7 * 15 samples per model type
 
 num_test_randreg = 3200;
 
@@ -19,7 +19,7 @@ path_test_d_partial = './data56x64_Jining_multibodyCB/test_part_grav/';
 
 load('./G56x64x24_grav_Jining.mat', 'G')
 
-%% ���ݼ��㣨random��regular��
+%% Forward modelling (random and regular models)
 tic
 parfor num = 0: num_test_randreg-1
     file=[path_test_m_partial, 'model', num2str(num), '.dat'];
@@ -39,7 +39,7 @@ parfor num = 0: num_test_randreg-1
 end
 
 toc
-%% parsave����
+%% parsave
 function parsave (savefile,varargin)
 % parsave v1.0.0 (June 2016).
 % parsave allows to save variables to a .mat-file while in a parfor loop.

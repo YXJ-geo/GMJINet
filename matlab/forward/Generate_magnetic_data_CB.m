@@ -1,7 +1,7 @@
 clc;
 clear;
 close all;
-%% �������ã���z_type����Ȳ㣬ÿ����Ȳ���rand_type_perlayer�����ͬԴģ�ͺ�rand_type_part_perlayer�ֲ���ͬԴģ�ͣ���rand_type + rand_type_part������������ÿ����������7 * 15��ѵ��������
+%% Parameters: z_type depth layers; rand_type_perlayer random and rand_type_part_perlayer partially homologous models per layer; 7 * 15 samples per model type
 z_type = 16;
 rand_type_perlayer = 160;
 rand_type_part_perlayer = 0;
@@ -25,12 +25,12 @@ nbz = 24;
 pad = 3;
 
 % The magnetic sources have a magnetization contrast of 1 A/m against a homogeneous background of 0 A/m.
-% %�Ż��ʣ�k(��ԴŻ���)
+% Susceptibility k (relative)
 % k = 1/50000;
-% %�Ż���ǿ��Mi��Ĭ��Ϊ�شų�ǿ��T��nT��
+% Magnetizing field Mi (default: geomagnetic field T, in nT)
 % Mi = -50000;
-% ��������ѧ��ʽB=?0*H,�����ڵ����õĸ�Ӧ�Ż�ǿ��B=53800nT����ô���ݹ�ʽH=53800[nT]/(4*pi*10-7[T*m/A])=42.83[A/m]
-%�Ż�ǿ��M��A/m��(�涨Z������Ϊ������)
+% From B = mu0*H: a measured induction of 53800 nT gives H = 42.83 A/m
+% Magnetization M (A/m), positive along +Z
 M = -1;
 
 path_tra_m_partial = '../Generate_model/model(56x64x24,rand)/mutibody/tra_part2/';
@@ -41,7 +41,7 @@ path_val_d_partial = './data56x64_Jining_multibodyCB/val_part_mag/';
 
 load('./G56x64x24_deltaT_I90_D0_Jining.mat', 'G')
 
-%% ���ݼ��㣨random��regular��
+%% Forward modelling (random and regular models)
 tic
 for num = 0: num_tra_randreg-1
     file=[path_tra_m_partial, 'model', num2str(num), '.dat'];
@@ -71,7 +71,7 @@ for num = 0: num_val_randreg-1
 end
 
 toc
-%% parsave����
+%% parsave
 function parsave (savefile,varargin)
 % parsave v1.0.0 (June 2016).
 % parsave allows to save variables to a .mat-file while in a parfor loop.

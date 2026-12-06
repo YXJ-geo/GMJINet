@@ -1,7 +1,7 @@
 clc;
 clear;
 close all;
-%% �������ã���z_type����Ȳ㣬ÿ����Ȳ���rand_type_perlayer�����ͬԴģ�ͺ�rand_type_part_perlayer�ֲ���ͬԴģ�ͣ���rand_type + rand_type_part������������ÿ����������7 * 15��ѵ��������
+%% Parameters: z_type depth layers; rand_type_perlayer random and rand_type_part_perlayer partially homologous models per layer; 7 * 15 samples per model type
 z_type = 16;
 rand_type_perlayer = 160;
 rand_type_part_perlayer = 0;
@@ -35,7 +35,7 @@ path_val_d_partial = './data56x64_Jining_multibodyCB_singleprop/val_part_grav/';
 
 load('./G56x64x24_grav_Jining.mat', 'G')
 
-%% ���ݼ��㣨random��regular��
+%% Forward modelling (random and regular models)
 tic
 parfor num = 0: num_tra_randreg-1
     file=[path_tra_m_partial, 'model', num2str(num), '.dat'];
@@ -45,7 +45,7 @@ parfor num = 0: num_tra_randreg-1
     m = zeros(nsx * nsy * nbz,1);
     for i = 1:modeling_m
         m(input(i,1) + nsx * (input(i,2) - 1) + nsx * nsy * (input(i,3) - 1)) = input(i,4) * density;
-                % ֻҪԭģ�ͷ�0���͸�ֵΪ0.6�����򱣳�0����m�ѳ�ʼ��Ϊ0����else��ʡ�ԣ�
+% Cells of the original model become 0.6, others stay 0 (m is initialised to zero)
         if input(i,4) ~= 0
             m(input(i,1) + nsx * (input(i,2) - 1) + nsx * nsy * (input(i,3) - 1)) = 0.6; 
         end
@@ -65,7 +65,7 @@ parfor num = 0: num_val_randreg-1
     m = zeros(nsx * nsy * nbz,1);
     for i = 1:modeling_m
         m(input(i,1) + nsx * (input(i,2) - 1) + nsx * nsy * (input(i,3) - 1)) = input(i,4) * density;
-                % ֻҪԭģ�ͷ�0���͸�ֵΪ0.6�����򱣳�0����m�ѳ�ʼ��Ϊ0����else��ʡ�ԣ�
+% Cells of the original model become 0.6, others stay 0 (m is initialised to zero)
         if input(i,4) ~= 0
             m(input(i,1) + nsx * (input(i,2) - 1) + nsx * nsy * (input(i,3) - 1)) = 0.6; 
         end
@@ -79,7 +79,7 @@ parfor num = 0: num_val_randreg-1
 end
 
 toc
-%% parsave����
+%% parsave
 function parsave (savefile,varargin)
 % parsave v1.0.0 (June 2016).
 % parsave allows to save variables to a .mat-file while in a parfor loop.

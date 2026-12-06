@@ -103,7 +103,7 @@ Datasets referenced by the scripts:
 
 ## 2. Field data
 
-Not distributed. The Jining (济宁) and Galinge (尕林格) surveys are not ours to
+Not distributed. The Jining (Jining) and Galinge (Galinge) surveys are not ours to
 redistribute, and the survey-processing scripts (Surfer grid conversion, reduction to
 the pole, vertical derivative) and the field fine-tuning / prediction scripts are
 withheld with them.

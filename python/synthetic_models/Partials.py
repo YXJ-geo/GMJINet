@@ -1,11 +1,6 @@
 import numpy as np
 import random
 
-# nx = 64
-# ny = 48
-# nz = 32
-# pad = 3
-
 def Save_models(model, path):
     m2 = []
     a = []
@@ -20,28 +15,25 @@ def Save_models(model, path):
             m2[i].append(1)
     np.savetxt(path, m2, fmt="%d", delimiter='\t')
 
-# # 生成regular,random部分模型
-# Type Ⅰ: rectangular prism
 def type1_part(path,path_part,partial, nx, ny, nz, pad):
     L, W, H = np.indices((nx, ny, nz))
     l0 = np.random.randint(pad+1, nx-pad-8)
     w0 = np.random.randint(pad+1, ny-pad-8)
-    h0 = np.random.randint(2, nz-8)   # (上界起始深度上限，上界起始深度下限)
+    h0 = np.random.randint(2, nz-8)
     l1 = l0 + 8
     w1 = w0 + 8
-    # h0 = 3
+
     h1 = h0 + 8
     model = (L < l1) & (L >= l0) & (W < w1) & (W >= w0) & (H < h1) & (H >= h0)
     Save_models(model, path)
     if partial:
         l1 = l0 + 4
         w1 = w0 + 4
-        # h0 = 3
+
         h1 = h0 + 8
         model = (L < l1) & (L >= l0) & (W < w1) & (W >= w0) & (H < h1) & (H >= h0)
         Save_models(model, path_part)
 
-# Type Ⅱ: dipping dike model
 def type2_part(path,path_part,partial, nx, ny, nz, pad):
     L, W, H = np.indices((nx, ny, nz))
     step = random.choice([-4, 4])
@@ -90,7 +82,6 @@ def type2_part(path,path_part,partial, nx, ny, nz, pad):
             model = model1 | model2
             Save_models(model, path_part)
 
-# Type Ⅲ: vertically separated prism
 def type3_part(path,path_part,partial, nx, ny, nz, pad):
     L, W, H = np.indices((nx, ny, nz))
     height = 4
@@ -114,38 +105,36 @@ def type3_part(path,path_part,partial, nx, ny, nz, pad):
             model_partial = model2
             Save_models(model_partial, path_part)
 
-# Type Ⅳ: syncline prism
 def type4_part(path,path_part,partial, nx, ny, nz, pad):
     L, W, H = np.indices((nx, ny, nz))
-    # 立方体片尺寸
+
     lenth = 6
     lenth1 = 6
     deep = 3
-    # 错位步长
+
     step = lenth / 2
-    # 短侧最深处和长侧的距离
+
     step2 = 2 * lenth
-    # 随机旋转
+
     axis = random.choice([-1, 1])
     if axis == 1:
-        # 边界上下限
-        # x方向
+
         lower = np.random.randint(pad + 1, nx - pad - 5 * lenth)
         upper = lower + lenth
-        # y方向
+
         lower1 = np.random.randint(pad + 1, ny - pad - lenth1)
         upper1 = lower1 + lenth1
-        # z方向
-        h0 = np.random.randint(2, nz - 6 * deep)  # 原为5，修改3
+
+        h0 = np.random.randint(2, nz - 6 * deep)
         h1 = h0 + deep
-        # 短侧台阶模型3块
+
         model = (L < upper) & (L >= lower) & (W < upper1) & (W >= lower1) & (H < h1) & (H >= h0)
         model1 = (L < upper + step) & (L >= lower + step) & (W < upper1) & (W >= lower1) & (H < h1 + deep) & (
                     H >= h0 + deep)
         model2 = (L < upper + 2 * step) & (L >= lower + 2 * step) & (W < upper1) & (W >= lower1) & (
                     H < h1 + 2 * deep) & (H >= h0 + 2 * deep)
         model_short = model | model1 | model2
-        # 长侧台阶模型下部
+
         model3 = (L < upper + 2 * step + step2) & (L >= lower + 2 * step + step2) & (W < upper1) & (W >= lower1) & (
                     H < h1 + 2 * deep) & (H >= h0 + 2 * deep)
         model4 = (L < upper + step + step2) & (L >= lower + step + step2) & (W < upper1) & (W >= lower1) & (
@@ -172,16 +161,16 @@ def type4_part(path,path_part,partial, nx, ny, nz, pad):
         upper = lower + lenth
         lower1 = np.random.randint(pad+1, nx-pad-lenth)
         upper1 = lower1 + lenth1
-        h0 = np.random.randint(2, nz-6*deep)  # 原为5，修改3
+        h0 = np.random.randint(2, nz-6*deep)
         h1 = h0 + deep
-        # 短侧台阶模型3块
+
         model = (W < upper) & (W >= lower) & (L < upper1) & (L >= lower1) & (H < h1) & (H >= h0)
         model1 = (W < upper + step) & (W >= lower + step) & (L < upper1) & (L >= lower1) & (H < h1 + deep) & (
                     H >= h0 + deep)
         model2 = (W < upper + 2 * step) & (W >= lower + 2 * step) & (L < upper1) & (L >= lower1) & (
                     H < h1 + 2 * deep) & (H >= h0 + 2 * deep)
         model_short = model | model1 | model2
-        # 长侧台阶模型
+
         model3 = (W < upper + 2 * step + step2) & (W >= lower + 2 * step + step2) & (L < upper1) & (L >= lower1) & (
                     H < h1 + 2 * deep) & (H >= h0 + 2 * deep)
         model4 = (W < upper + step + step2) & (W >= lower + step + step2) & (L < upper1) & (L >= lower1) & (
@@ -204,26 +193,25 @@ def type4_part(path,path_part,partial, nx, ny, nz, pad):
             if axis1 == 1:
                 Save_models(model_long, path_part)
 
-# Type Ⅴ: parallel vertical prisms model
 def type5_part(path,path_part,partial, nx, ny, nz, pad):
     L, W, H = np.indices((nx, ny, nz))
-    # 立方体片尺寸
+
     lenth = 4
     lenth1 = 8
     deep = 8
-    # z方向错位步长
+
     step = 4
-    # 模型间距
+
     step2 = 2 * lenth
-    # 随机旋转
+
     axis = random.choice([-1, 1])
     if axis == 1:
-        # 边界上下限
+
         lower = np.random.randint(pad + 1, nx - pad - lenth - step2)
         upper = lower + lenth
         lower1 = np.random.randint(pad + 1, ny - pad - lenth1)
         upper1 = lower1 + lenth1
-        h0 = np.random.randint(pad + 1, nz - deep - step)  # 原为9，修改8
+        h0 = np.random.randint(pad + 1, nz - deep - step)
         h1 = h0 + deep
 
         model0 = (L < upper) & (L >= lower) & (W < upper1) & (W >= lower1) & (H < h1) & (H >= h0)
@@ -239,12 +227,12 @@ def type5_part(path,path_part,partial, nx, ny, nz, pad):
             if axis1 == 1:
                 Save_models(model1, path_part)
     if axis == -1:
-        # 边界上下限
+
         lower = np.random.randint(pad + 1, ny - pad - lenth - step2)
         upper = lower + lenth
         lower1 = np.random.randint(pad + 1, nx - pad - lenth1)
         upper1 = lower1 + lenth1
-        h0 = np.random.randint(pad + 1, nz - deep - step)  # 原为9，修改8
+        h0 = np.random.randint(pad + 1, nz - deep - step)
         h1 = h0 + deep
 
         model0 = (L < upper1) & (L >= lower1) & (W < upper) & (W >= lower) & (H < h1) & (H >= h0)
@@ -259,25 +247,24 @@ def type5_part(path,path_part,partial, nx, ny, nz, pad):
             if axis1 == 1:
                 Save_models(model1, path_part)
 
-# Type Ⅵ: faulted prism
 def type6_part(path,path_part,partial, nx, ny, nz, pad):
     L, W, H = np.indices((nx, ny, nz))
-    # 立方体片尺寸
+
     lenth = 6
     lenth1 = 6
     deep = 3
-    # 错位步长
+
     step = lenth // 2
-    # 上半模型最下部立方体片平移距离
+
     step2 = 2 * lenth
-    # 随机旋转
+
     axis = random.choice([-1, 1])
     if axis == 1:
         lower = np.random.randint(pad + 1, nx - pad - lenth - step2 - lenth - 2 * step)
         upper = lower + lenth
         lower1 = np.random.randint(pad + 1, ny - pad - lenth1)
         upper1 = lower1 + lenth1
-        h0 = np.random.randint(2, nz - 6 * deep)  # 原为5，修改4
+        h0 = np.random.randint(2, nz - 6 * deep)
         h1 = h0 + deep
 
         model0 = (L < upper) & (L >= lower) & (W < upper1) & (W >= lower1) & (H < h1) & (H >= h0)
@@ -306,7 +293,7 @@ def type6_part(path,path_part,partial, nx, ny, nz, pad):
         upper = lower + lenth
         lower1 = np.random.randint(pad+1, nx-pad-lenth1)
         upper1 = lower1 + lenth1
-        h0 = np.random.randint(2, nz-6*deep)  # 原为5，修改4
+        h0 = np.random.randint(2, nz-6*deep)
         h1 = h0 + deep
 
         model0 = (L < upper1) & (L >= lower1) & (W < upper) & (W >= lower) & (H < h1) & (H >= h0)
@@ -331,12 +318,10 @@ def type6_part(path,path_part,partial, nx, ny, nz, pad):
             if axis1 == 1:
                 Save_models(model_down, path_part)
 
-
-# Random Walk model
 def run_1(seeds_axis, seeds_stride, seeds_location, num_steps, nx, ny, nz, nsz, pad):
-    # +模型向下平移，-模型向上平移
+
     xyz = []
-    # 块体1起始点
+
     random.seed(seeds_location)
     x0 = random.randint(nx // 2 - nx // 4, nx // 2 + nx // 4)
     random.seed(seeds_location)
@@ -445,7 +430,6 @@ def run_1(seeds_axis, seeds_stride, seeds_location, num_steps, nx, ny, nz, nsz, 
                     cur19[:], cur20[:], cur21[:], cur22[:], cur23[:], cur24[:], cur25[:], cur26[:], cur27[:]))
 
     return xyz
-
 
 def run_2(shape_seed, loc_seed, num_steps, nx, ny, nz, pad):
     xyz = []

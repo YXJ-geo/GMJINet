@@ -43,12 +43,12 @@ scripts load by file name, so **stage 1 (pre-training) can be skipped**:
 
 ```bash
 cd python/multiclass
-python finetune_regular.py     # loads <repo>/weights/Param_MBIOVnet_变物性数据集_注意力80.pth
+python finetune_regular.py     # loads <repo>/weights/pretrained_mbiovnet_ep80.pth
 python predict_synthetic.py
 ```
 
-The released pair is `Param_MBIOVnet_变物性数据集_注意力80.pth` (method) and
-`Param_MIMOVnet_变物性数据集_注意力80.pth` (baseline); see
+The released pair is `pretrained_mbiovnet_ep80.pth` (method) and
+`pretrained_mimovnet_ep80.pth` (baseline); see
 [`../weights/README.md`](../weights/README.md) for the loader snippet. Only the
 converged epoch is committed — the scripts that sweep the whole epoch series
 (`evaluate_testset.py`, `evaluate_dice_misfit.py`, `plot_dice_curve.py`) need the full

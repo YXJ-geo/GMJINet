@@ -1,6 +1,5 @@
 from torch.utils.data import Dataset
 
-
 class MakeDataset(Dataset):
     def __init__(self, tra_d, tra_m):
         self.tra_d = tra_d

@@ -1,7 +1,5 @@
-# ---------------------------------------------------------------------------
-# Data locations. Override with environment variables instead of editing code:
-#   DL_DATA_ROOT   synthetic datasets / kernel matrices  (default ../Forward_modeling)
-# ---------------------------------------------------------------------------
+
+
 import os as _os
 
 _DATA_ROOT = _os.environ.get('DL_DATA_ROOT', '../Forward_modeling')
@@ -25,7 +23,7 @@ from MakeDataset import MakeDataset
 from Methods import *
 
 import matplotlib
-matplotlib.use('Agg')  # 后台运行时只保存图片、不弹窗
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import torch
 from matplotlib.ticker import Locator, MaxNLocator
@@ -37,17 +35,11 @@ if __name__ == '__main__':
     cuda = True if torch.cuda.is_available() else False
     print(torch.cuda.is_available())
 
-    # -------------------------- 1. 提前定义全局参数 + 数值转索引/one-hot函数 --------------------------
-    # # # # # 测区/训练参数（保持你的原有值）
-    # val_num_cuboid = 32
-    # val_num_random = 32
-
     test_num = 3200
 
     batch_size_val = 16
-    num_workers_val = 0  # 测试数据常驻内存，num_workers 取 0，避免 Windows 多进程反复拷贝大张量
+    num_workers_val = 0
 
-    # 物性参数
     density = 0.6
     magnetization = 27
     density_list = [0.4, 0.5, 0.6, 0.7, 0.8]
@@ -60,45 +52,39 @@ if __name__ == '__main__':
     xobs = 56
     yobs = 64
 
-    # 网络训练参数
     epochs = 80
-    eval_epoch = 80  # 噪声阶梯实验取最后一轮权重，两组训练条件保持一致
-    # 多分类
+    eval_epoch = 80
+
     NUM_CLASSES_GRAV = len(density_list)
-    NUM_CLASSES_MAG = len(magnetization_list) # 多分类类别数
+    NUM_CLASSES_MAG = len(magnetization_list)
 
     enabled = True
 
-    # 测试阶段噪声阶梯（比例，相对单样本最大幅值；与训练阶段加噪方式完全一致）
     noise_levels = [0.0, 0.005, 0.01, 0.02, 0.03, 0.05, 0.07, 0.10, 0.15]
-    noise_seeds = [11]  # 每个噪声水平固定 1 次随机数种子，保证结果可复现
+    noise_seeds = [11]
 
-    # # 文件路径（保持原有）
     filepath_test_grav = _DATA_ROOT + r'/Generate_data/data56x64_Jining_multibodyCB/test_part_grav/data{}.mat'
     filepath_test_mag = _DATA_ROOT + r'/Generate_data/data56x64_Jining_multibodyCB/test_part_mag/data{}.mat'
 
-    # 两组训练条件的权重前缀（{}.pth 为轮次编号）：1%含噪训练 / 无噪训练
     train_conditions = [
-        (r'Param_MBIOVnet_变物性数据集_注意力', '1% noise training'),
-        (r'Param_MBIOVnet_变物性数据集_注意力_无噪', 'Noise-free training'),
+        (r'pretrained_mbiovnet_ep', '1% noise training'),
+        (r'pretrained_mbiovnet_ep', 'Noise-free training'),
     ]
 
-    filepath_loss = './MBIOVnet_噪声阶梯_测试集.csv'
-    filepath_table = './MBIOVnet_噪声阶梯_均值表.csv'
+    filepath_loss = './mbiovnet_noise_ladder_test.csv'
+    filepath_table = './mbiovnet_noise_ladder_mean.csv'
 
-    # -------------------------- 5. 噪声阶梯曲线（含均值±标准差） --------------------------
     print('__Plotting Noise Robustness Curve__')
     df = pd.read_csv(filepath_loss)
-    # 汇总均值/标准差，便于直接写入回复信与表格
+
     df.groupby(['TRAIN', 'noise(%)'])[['HOMO DICE', 'GRAV DICE', 'MAG DICE']].agg(['mean', 'std']).round(4).to_csv(filepath_table)
 
-    # 每张子图单独成图（单种子、无误差棒），按 GJI 版心设计画幅
     plt.rcParams.update({'font.size': 28, 'axes.titlesize': 28, 'axes.labelsize': 28,
                          'xtick.labelsize': 28, 'ytick.labelsize': 28, 'legend.fontsize': 28})
 
-    metrics = [('GRAV DICE', '(a) Inverted density mask', './MBIOVnet_噪声阶梯_Density.png'),
-               ('MAG DICE', '(b) Inverted magnetization mask', './MBIOVnet_噪声阶梯_Magnetization.png'),
-               ('HOMO DICE', '(c) Inverted consistent source', './MBIOVnet_噪声阶梯_ConsistentSource.png')]
+    metrics = [('GRAV DICE', '(a) Inverted density mask', './mbiovnet_noise_ladder_density.png'),
+               ('MAG DICE', '(b) Inverted magnetization mask', './mbiovnet_noise_ladder_magnetization.png'),
+               ('HOMO DICE', '(c) Inverted consistent source', './mbiovnet_noise_ladder_consistent_source.png')]
     colors = ['red', 'blue']
     markers = ['o', 's']
 
@@ -121,10 +107,10 @@ if __name__ == '__main__':
         try:
             plt.savefig(filepath_fig, dpi=600, bbox_inches='tight')
         except OSError:
-            # 极少数情况下中文文件名会被占用/拒绝写入，退回 ASCII 文件名
-            filepath_fig = filepath_fig.replace('噪声阶梯', 'NoiseLadder')
+
+            filepath_fig = filepath_fig.replace('noise_ladder', 'NoiseLadder')
             plt.savefig(filepath_fig, dpi=600, bbox_inches='tight')
-        print('图片已保存至：{}'.format(filepath_fig))
+        print('Figure saved to: {}'.format(filepath_fig))
         plt.close(fig)
 
     release_gpu_memory()

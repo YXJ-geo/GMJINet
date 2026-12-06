@@ -2,38 +2,38 @@ clc
 clear
 close all
 
-%% ������
-% For convenience, the subsurface was evenly divided into 16 × 32 × 32 = 16,384 cubes with 50 m sides
-% The observed level Z0 is -0.1 m and gravity data are calculated over a 32 × 32 grid with Δ = 50 m.
+%% Grid definition
+% For convenience, the subsurface was evenly divided into 16 x 32 x 32 = 16,384 cubes with 50 m sides
+%
 nsx = 56; 
 nsy = 64; 
 nbz = 24;
 nx = nsx;
 ny = nsy;
-%����߳�
+% Cell size
 lenx = 300;
 leny = 300;
 lenz = 300;
-%Z���ꡪ���۲��
+% Z coordinate of the observation points
 z = -0.1;
-%X,Y������β��������ľ���
+% Distance between first and last grid points along X, Y
 Xrange = [lenx/2 nsx*lenx-lenx/2]; 
 Yrange = [leny/2 nsy*leny-leny/2]; 
-%X,Y,Z�������߽糤��
+% Survey boundary lengths along X, Y, Z
 Xsrange = [0 nsx*lenx];
 Ysrange = [0 nsy*leny];
 Zsrange = [0 nbz*lenz];
-%X,Y���ꡪ���۲�㣨�������ĵ㣩
+% X, Y coordinates of observation points (cell centres)
 Xobserved = linspace(Xrange(1),Xrange(2),nx);
 Yobserved = linspace(Yrange(1),Yrange(2),ny);
-%X,Y,Z���ꡪ������߽��
+% X, Y, Z coordinates of grid boundary points
 position_nsx = linspace(Xsrange(1),Xsrange(2),nsx+1);
 position_nsy = linspace(Ysrange(1),Ysrange(2),nsy+1); 
 position_nbz = linspace(Zsrange(1),Zsrange(2),nbz+1); 
 
 G = zeros(nx * ny, nsx * nsy * nbz); 
-UGC = 6.67 * 10 ^ -11; % m^3 / (kg��s^2)
-%% ����G
+UGC = 6.67 * 10 ^ -11; % m^3 / (kg��s^2)
+%% Compute G
 tic
 for i1 = 1:nx
     for i2 = 1:ny
@@ -62,7 +62,7 @@ for i1 = 1:nx
                     
                     c1 = z - z1;
                     c2 = z - z2;
-                    %��������ǵ����۲�����
+% Distances from grid corners to the observation points
                     r_111 = sqrt(a1 ^ 2 + b1 ^ 2 + c1 ^ 2);
                     r_112 = sqrt(a1 ^ 2 + b1 ^ 2 + c2 ^ 2);
                     r_121 = sqrt(a1 ^ 2 + b2 ^ 2 + c1 ^ 2);
@@ -71,7 +71,7 @@ for i1 = 1:nx
                     r_212 = sqrt(a2 ^ 2 + b1 ^ 2 + c2 ^ 2);
                     r_221 = sqrt(a2 ^ 2 + b2 ^ 2 + c1 ^ 2);
                     r_222 = sqrt(a2 ^ 2 + b2 ^ 2 + c2 ^ 2);
-                    %�������ݼ��㹫ʽ
+% Gravity forward formula
                     term_111 = -1 * (a1 * log(b1 + r_111) + b1 * log(a1 + r_111) - c1 * atan((a1 * b1)/(c1 * r_111)));
                     term_112 =  1 * (a1 * log(b1 + r_112) + b1 * log(a1 + r_112) - c2 * atan((a1 * b1)/(c2 * r_112)));
                     term_121 =  1 * (a1 * log(b2 + r_121) + b2 * log(a1 + r_121) - c1 * atan((a1 * b2)/(c1 * r_121)));

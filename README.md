@@ -5,8 +5,6 @@ Research code accompanying the manuscript
 > *Deep Learning for Joint Inversion of Gravity and Magnetic Data via Multiclass
 > Pre-Training and Physics-Constrained Fine-Tuning* (under review, GJI-26-0160)
 
-[中文说明](README_zh.md)
-
 ---
 
 ## 1. What this repository is
@@ -33,7 +31,7 @@ What is **not** included, and why:
 | Synthetic datasets (~132 GB, 3.4 M files) and kernel matrices (~0.6–2.4 GB each) | Too large for git; regenerated exactly by the MATLAB code here (see `docs/data_format.md`) |
 | The full 1–80 epoch checkpoint series (~1.75 GB) and the fine-tuned weights | Only the converged checkpoint is committed — see [`weights/`](weights/README.md); the trajectory is available on request |
 | All traditional joint-inversion baselines (cross-gradient CG, Gramian, FCM) | Only the deep-learning method is open-sourced; the comparison results are reported in the manuscript |
-| Field survey data (Jining 济宁, Galinge 尕林格) and the survey-specific scripts (field fine-tuning, field prediction, grid/RTP preprocessing) | Survey data are not ours to redistribute |
+| Field survey data (Jining Jining, Galinge Galinge) and the survey-specific scripts (field fine-tuning, field prediction, grid/RTP preprocessing) | Survey data are not ours to redistribute |
 | Manuscript, response letters, review reports | Unpublished material |
 
 ---
