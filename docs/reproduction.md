@@ -129,5 +129,5 @@ itself). If you are reproducing one specific figure, this is the mapping by cont
 | `FileNotFoundError: ../Forward_modeling/...` | `DL_DATA_ROOT` not set, or datasets not generated yet |
 | kernel matrix loads as a `dict`-like object | it is an HDF5 container: use `h5py.File(path)['G']`, not `scipy.io.loadmat` |
 | CUDA out of memory during fine-tuning | reduce the batch (`bs`) or the number of properties inverted per run; the dense `G` dominates memory |
-| shapes do not match | the network is fixed to `nx = 56`, `ny = 64`, `nz = 24`; the 64 × 48 experiment needs the matching kernel matrices and script edits |
-| matplotlib window errors on a headless machine | `mpl.use('Qt5Agg')` is set in the scripts; switch to `Agg` in `Methods.py` / the entry script |
+| shapes do not match | the network is fixed to `nx = 56`, `ny = 64`, `nz = 24`, matching the released kernel matrices |
+| matplotlib window errors on a headless machine | the scripts default to the `Agg` backend; set `MPLBACKEND=TkAgg` to display windows instead of saving files |

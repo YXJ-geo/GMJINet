@@ -75,7 +75,8 @@ sample:
 `m` and `d` are the only variables the Python code expects. Observation grids are
 reshaped to `(1, 64, 56)` inside the loaders.
 
-Dataset directory names encode the configuration, e.g.
+Dataset directory names encode the configuration. Example (illustrates the naming
+scheme; this particular variant is not distributed):
 
 ```
 data56x64_Jining_den0.6mag27(I90_D0,rand32x16x105_diff,0.75)
