@@ -1,38 +1,77 @@
 # Where to put the data
 
-This directory is a placeholder so the repository explains the expected folder shape.
-No data file is tracked — see `.gitignore`.
-
-The code never looks inside this folder directly. It reads one environment variable:
+No data file is tracked in this repository (see `.gitignore`). The code locates the
+datasets through one environment variable:
 
 ```bash
-export DL_DATA_ROOT=/path/to/Forward_modeling   # kernel matrices + synthetic datasets
+export DL_DATA_ROOT=/path/to/data            # Linux / macOS
+$env:DL_DATA_ROOT = "D:\path\to\data"        # Windows PowerShell
 ```
 
-If it is unset, the default `../Forward_modeling` is used, i.e. the layout of the
-original research project. You can either
+There are two ways to obtain that directory.
 
-1. point the variable at your own data (recommended), or
-2. create this structure next to the repository:
+---
+
+## Option 1 — download the archived datasets (recommended)
+
+The synthetic datasets and kernel matrices used in the paper are archived on Zenodo:
+
+> **GMJINet — synthetic datasets and kernel matrices**
+> DOI: <https://doi.org/10.5281/zenodo.XXXXXXX>
+> <!-- replace XXXXXXX with the real record id after publishing the Zenodo record -->
+
+Download the three `.tar` archives, extract them **into the same directory**, and set
+`DL_DATA_ROOT` to it. Total download ≈ 4.4 GB, ≈ 108 800 `.mat` files.
+
+The resulting layout is:
 
 ```
-<parent>/
-├── GMJINet/                 # this repository
-└── Forward_modeling/        # DL_DATA_ROOT
-    ├── Generate_kernelmatrix/
-    │   ├── G56x64x24_grav_Jining.mat
-    │   └── G56x64x24_deltaT_I90_D0_Jining.mat
-    └── Generate_data/
-        └── data56x64_Jining_multibodyCB/
-            ├── tra_part_grav/data{i}.mat
-            ├── tra_part_mag/data{i}.mat
-            ├── val_part_grav/data{i}.mat
-            └── ...
+DL_DATA_ROOT/
+├── Generate_data/
+│   ├── data56x64_Jining_multibodyCB/         # cuboid models
+│   │   ├── tra_part_grav/ data{i}.mat        i = 1 … 17920
+│   │   ├── tra_part_mag/  data{i}.mat
+│   │   ├── val_part_grav/ data{i}.mat        i = 1 … 7680
+│   │   ├── val_part_mag/  data{i}.mat
+│   │   ├── test_part_grav/ data{i}.mat       i = 1 … 3200
+│   │   └── test_part_mag/  data{i}.mat
+│   └── data56x64_Jining_singlebodyRW160/     # random-walk models
+│       ├── tra_part_grav/ tra_part_mag/
+│       └── val_part_grav/ val_part_mag/
+└── Generate_kernelmatrix/
+    ├── G56x64x24_grav_Jining.mat             # HDF5, variable G, (86016, 3584)
+    └── G56x64x24_deltaT_I90_D0_Jining.mat
 ```
 
-Full format description and the MATLAB steps that generate each file:
-[`../docs/data_format.md`](../docs/data_format.md).
+Checksums for the archives are in `SHA256SUMS.txt` of the same record.
 
-The synthetic datasets are reproducible from the MATLAB code in this repository but are
-~132 GB in total, hence not committed. Field survey data (Jining 济宁, Galinge 尕林格)
-and the survey-processing scripts are not distributed at all.
+---
+
+## Option 2 — regenerate everything locally
+
+Everything in the archives is produced by the code in this repository:
+
+```bash
+# 1) property models  (Python)
+cd python/synthetic_models && python generate_models.py
+
+# 2) kernel matrices  (MATLAB)
+cd matlab/kernel_matrix      # KernelMatrix_Gravity_Jining.m, KernelMatrix_Magnetic_Jining.m
+
+# 3) forward modelling d = G·m  (MATLAB)
+cd matlab/forward            # Generate_{gravity,magnetic}_data_{CB,RW}.m
+```
+
+This is the path to use if you want a different grid, different class values or your own
+model geometries. Expect hours of MATLAB time for the full 108 800-sample set.
+
+Full description of every file format: [`../docs/data_format.md`](../docs/data_format.md).
+
+---
+
+## What is not distributed
+
+* **Field survey data** (Jining 济宁, Galinge 尕林格) and the survey-processing scripts:
+  not redistributable.
+* **The 132 GB superset** of all synthetic experiments tried during the study: only the
+  two datasets used by the released pre-training script are archived.

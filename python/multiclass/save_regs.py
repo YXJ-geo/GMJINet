@@ -37,7 +37,7 @@ cudnn.benchmark = False  # 关闭自动优化（确保每次运行用相同算�
 cudnn.deterministic = True  # 强制使用确定性算法
 
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
-mpl.use('Qt5Agg')
+mpl.use(_os.environ.get('MPLBACKEND', 'Agg'))  # 无图形界面时用 Agg；设为 Qt5Agg 可弹窗
 
 def add_model(m, mspace, size, loc, value=1):
     """

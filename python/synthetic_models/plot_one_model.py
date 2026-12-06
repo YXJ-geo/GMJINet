@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from mpl_toolkits.mplot3d import Axes3D
 import matplotlib
-matplotlib.use('Qt5Agg')
+matplotlib.use(os.environ.get('MPLBACKEND', 'Agg'))
 nx = 56
 ny = 64
 nz = 24

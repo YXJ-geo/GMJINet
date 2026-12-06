@@ -124,9 +124,15 @@ to train and invert if datasets are provided.
 
 ## 5. Data
 
-Datasets and kernel matrices are **not** in the repository. One environment variable
-points the code at your local copies (its default reproduces the original relative
-layout, so nothing has to be edited):
+Datasets and kernel matrices are **not** in the repository — they are archived separately:
+
+> **GMJINet — synthetic datasets and kernel matrices**
+> Zenodo, DOI: <https://doi.org/10.5281/zenodo.XXXXXXX>
+> <!-- replace XXXXXXX with the real record id after publishing -->
+> ≈ 4.4 GB (108 800 `.mat` samples + 2 kernel matrices); unpack into one directory.
+
+One environment variable points the code at that directory (its default reproduces the
+original relative layout, so nothing has to be edited):
 
 | Variable | Default | Contents |
 |---|---|---|
@@ -140,8 +146,8 @@ export DL_DATA_ROOT=/data/DL_Inversion/Forward_modeling
 $env:DL_DATA_ROOT = "D:\data\DL_Inversion\Forward_modeling"
 ```
 
-Expected layout, and how to regenerate everything from scratch, is documented in
-[`docs/data_format.md`](docs/data_format.md).
+Expected layout, and how to regenerate everything from scratch instead of downloading, is
+documented in [`data/README.md`](data/README.md) and [`docs/data_format.md`](docs/data_format.md).
 
 ---
 

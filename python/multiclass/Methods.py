@@ -17,7 +17,7 @@ from matplotlib.colors import LightSource
 from skimage.segmentation import find_boundaries
 
 
-mpl.use('Qt5Agg')
+mpl.use(os.environ.get('MPLBACKEND', 'Agg'))  # 无图形界面时用 Agg；设为 Qt5Agg 可弹窗
 
 # 网格边长
 l = 300
