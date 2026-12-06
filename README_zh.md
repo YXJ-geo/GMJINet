@@ -29,7 +29,7 @@
 | 合成数据集（约 132 GB、340 万个小文件）与核矩阵（单个 0.6–2.4 GB） | 体积过大；用本仓库的 MATLAB 代码可完全重新生成（见 `docs/data_format.md`） |
 | 训练权重 `*.pth`（约 18 GB，含 1–80 轮全序列） | 只提交收敛那一份（见 `weights/`）；完整轮次序列可来信索取 |
 | 传统联合反演基线（交叉梯度、Gramian、FCM）的 MATLAB 代码 | 一律不发布；仓库只开源神经网络方法，对比结果见论文 |
-| 济宁、尕林格实测数据及其处理代码（网格转换、化极） | 实测资料不便公开再分发 |
+| 济宁、尕林格实测数据及其专用脚本（野外微调、野外预测、网格转换与化极） | 实测资料不便公开再分发 |
 | 论文稿件、回复信、审稿意见 | 未发表材料 |
 
 ---
@@ -80,7 +80,7 @@ pip install -r requirements.txt
 ```
 
 在装本仓库依赖前，先按 <https://pytorch.org/get-started/locally/> 安装与驱动匹配的 CUDA 版
-PyTorch。实测环境为 Python 3.9 + 单卡 CUDA；无 GPU 也能跑通，但微调阶段不现实。
+PyTorch。运行环境为 Python 3.9 + 单卡 CUDA；无 GPU 也能跑通，但微调阶段不现实。
 
 MATLAB（≥ R2020a）仅在需要重新生成数据集时使用。
 
@@ -88,22 +88,19 @@ MATLAB（≥ R2020a）仅在需要重新生成数据集时使用。
 
 ## 数据
 
-数据与核矩阵不在仓库内。代码通过两个环境变量定位本地数据（不设置则回退到原始相对路径，
+数据与核矩阵不在仓库内。代码通过一个环境变量定位本地数据（不设置则回退到原始相对路径，
 因此无需改代码）：
 
 | 变量 | 默认值 | 内容 |
 |---|---|---|
 | `DL_DATA_ROOT` | `../Forward_modeling` | 合成数据集、核矩阵 |
-| `DL_FIELD_ROOT` | `../Fielddata` | 处理后的济宁实测数据 |
 
 ```powershell
-$env:DL_DATA_ROOT  = "D:\data\DL_Inversion\Forward_modeling"
-$env:DL_FIELD_ROOT = "D:\data\DL_Inversion\Fielddata"
+$env:DL_DATA_ROOT = "D:\data\DL_Inversion\Forward_modeling"
 ```
 
 ```bash
 export DL_DATA_ROOT=/data/DL_Inversion/Forward_modeling
-export DL_FIELD_ROOT=/data/DL_Inversion/Fielddata
 ```
 
 期望的目录结构与从零重新生成的完整流程见 [`docs/data_format.md`](docs/data_format.md)。
@@ -119,15 +116,13 @@ export DL_FIELD_ROOT=/data/DL_Inversion/Fielddata
 cd python/multiclass
 
 python train_pretrain.py          # 1) 多物性类别预训练
-python finetune_field.py          # 2a) 实测数据物理约束微调
-python finetune_regular.py        # 2b) 规则模型测试集微调
-python predict_field.py           # 3) 实测反演与成图
-python predict_synthetic.py       #    合成算例反演与成图
+python finetune_regular.py        # 2) 规则模型测试集物理约束微调
+python predict_synthetic.py       # 3) 合成算例反演与成图
 python evaluate_testset.py        # 4) Dice / RMSE / R² / MAE
 python evaluate_dice_misfit.py    #    Dice–失配权衡曲线
 ```
 
-**可以跳过第一步**：`weights/` 里就是脚本按文件名加载的第 80 轮预训练权重，所以不必先跑预训练、也不必重建 132 GB 训练集就能进入后面的阶段。当然，后续每个阶段仍需它自己那份数据——正演项要核矩阵，实测算例要实测网格。
+**可以跳过第一步**：`weights/` 里就是脚本按文件名加载的第 80 轮预训练权重，所以不必先跑预训练、也不必重建 132 GB 训练集就能进入后面的阶段。后续阶段仍需核矩阵（作为正演算子）。
 
 权重与图件按原工程习惯写到当前工作目录。论文图件与脚本的对应关系见
 [`docs/reproduction.md`](docs/reproduction.md)。

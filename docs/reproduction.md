@@ -20,11 +20,10 @@ the fine-tuning stage is impractical.
 
 ```bash
 export DL_DATA_ROOT=/data/DL_Inversion/Forward_modeling
-export DL_FIELD_ROOT=/data/DL_Inversion/Fielddata
 ```
 
 Check that the two kernel matrices exist (`G56x64x24_grav_Jining.mat`,
-`G56x64x24_deltaT_I90_D0_Jining.mat`) — every stage after pre-training needs them.
+`G56x64x24_deltaT_I90_D0_Jining.mat`) — the fine-tuning and prediction stages need them.
 
 ---
 
@@ -85,36 +84,21 @@ trade-off; `plot_dice_curve.py` and `plot_dice_misfit_curve.py` render them.
 
 ---
 
-## 2. Field case (Jining survey)
-
-Requires the survey data (not distributed — see `data/README.md`).
-
-```bash
-cd python/multiclass
-python finetune_field.py        # adapt the pre-trained network to the survey
-python predict_field.py         # inverted density / magnetization + anomaly fit
-```
-
-`finetune_field.py` and `predict_field.py` expect the pre-trained checkpoint named in
-the script (`filepath_nn` near the top) — point it at the `.pth` produced by stage 1.
-
----
-
-## 3. Ablations
+## 2. Ablations
 
 | Variant | How |
 |---|---|
 | MIMO_VNet instead of MBIOVnet | `finetune_regular_vnet.py` (instantiates `MIMO_VNet`; the file name follows the original experiment) |
 | single-input network | `train_pretrain_single_input.py` |
-| open (continuous) properties | `finetune_open_properties.py` |
 
 The traditional joint-inversion comparisons reported in the paper (cross-gradient CG,
 Gramian, FCM) are **not** part of this repository: only the deep-learning method is
-released.
+released. Neither is the survey-data branch (field fine-tuning, field prediction, grid/RTP
+preprocessing).
 
 ---
 
-## 4. Figure → script
+## 3. Figure → script
 
 Figures are produced directly by the scripts above (each writes PNG files next to
 itself). If you are reproducing one specific figure, this is the mapping by content:
@@ -125,13 +109,11 @@ itself). If you are reproducing one specific figure, this is the mapping by cont
 | training / loss curves | `plot_loss_curve.py` |
 | Dice curves, Dice-vs-misfit trade-off | `evaluate_testset.py`, `evaluate_dice_misfit.py`, then `plot_dice_curve.py`, `plot_dice_misfit_curve.py` |
 | synthetic inversion results (slices, cross-plots) | `predict_synthetic.py` |
-| field inversion results | `predict_field.py` |
-| field data maps / anomaly fit | `predict_field.py`, `plot_d_m`-style helpers in `Methods.py` |
 | 3-D bodies, point clouds, ternary class maps | `point_cloud.py`, `triangle_map.py`, `heat_map.py` |
 
 ---
 
-## 5. Troubleshooting
+## 4. Troubleshooting
 
 | Symptom | Cause / fix |
 |---|---|

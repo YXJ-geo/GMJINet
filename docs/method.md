@@ -72,14 +72,14 @@ early stopping with patience 10, 30–80 epochs.
 
 ## 4. Stage 2 — physics-constrained fine-tuning (`finetune_*.py`)
 
-The pre-trained network is adapted to a target (a synthetic test case or a field
-survey). Only the output layers stay trainable by default:
+The pre-trained network is adapted to a target (a synthetic test case). Only the output
+layers stay trainable by default:
 
 * `freeze_module()` is applied to `task1encoder`, `task2encoder`, `shared_encoder`, and
   to the decoder upsampling / property-attention blocks;
 * individual output channels are unfrozen per experiment (selected classes only).
 
-The objective (see `finetune_field.py`, the final loss assembly):
+The objective (see `finetune_regular.py`, the final loss assembly):
 
 ```
 L_grav = w1g·L_data + w2g·L_struct + w3g·L_smooth + w4g·L_depth
@@ -106,7 +106,6 @@ itself.
 | Script | Output |
 |---|---|
 | `predict_synthetic.py` | inverted models, cross-plots, depth slices for synthetic cases |
-| `predict_field.py` | inverted density / magnetization for the field survey, plus anomaly fit |
 | `evaluate_testset.py`, `evaluate_dice_misfit.py` | Dice, RMSE, R², MAE; Dice-vs-misfit trade-off curves |
 | `heat_map.py`, `point_cloud.py`, `triangle_map.py` | statistical / 3-D visualisations |
 | `plot_*.py` | loss and metric curves |

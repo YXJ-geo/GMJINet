@@ -1,12 +1,10 @@
 # ---------------------------------------------------------------------------
 # Data locations. Override with environment variables instead of editing code:
 #   DL_DATA_ROOT   synthetic datasets / kernel matrices  (default ../Forward_modeling)
-#   DL_FIELD_ROOT  field data (Jining survey)            (default ../Fielddata)
 # ---------------------------------------------------------------------------
 import os as _os
 
 _DATA_ROOT = _os.environ.get('DL_DATA_ROOT', '../Forward_modeling')
-_FIELD_ROOT = _os.environ.get('DL_FIELD_ROOT', '../Fielddata')
 import numpy as np
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D

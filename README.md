@@ -31,9 +31,9 @@ What is **not** included, and why:
 | Excluded | Why |
 |---|---|
 | Synthetic datasets (~132 GB, 3.4 M files) and kernel matrices (~0.6–2.4 GB each) | Too large for git; regenerated exactly by the MATLAB code here (see `docs/data_format.md`) |
-| The full 1–80 epoch checkpoint series (~1.75 GB) and the fine-tuned field weights | Only the converged checkpoint is committed — see [`weights/`](weights/README.md); the trajectory is available on request |
+| The full 1–80 epoch checkpoint series (~1.75 GB) and the fine-tuned weights | Only the converged checkpoint is committed — see [`weights/`](weights/README.md); the trajectory is available on request |
 | All traditional joint-inversion baselines (cross-gradient CG, Gramian, FCM) | Only the deep-learning method is open-sourced; the comparison results are reported in the manuscript |
-| Field survey data (Jining 济宁, Galinge 尕林格) and its processing code (Surfer grid conversion, RTP) | Survey data are not ours to redistribute |
+| Field survey data (Jining 济宁, Galinge 尕林格) and the survey-specific scripts (field fine-tuning, field prediction, grid/RTP preprocessing) | Survey data are not ours to redistribute |
 | Manuscript, response letters, review reports | Unpublished material |
 
 ---
@@ -76,12 +76,9 @@ Details: [`docs/method.md`](docs/method.md).
 │   │   ├── MakeDataset.py                 thin torch Dataset wrapper
 │   │   ├── train_pretrain.py              supervised multiclass pre-training
 │   │   ├── train_pretrain_single_input.py single-input ablation
-│   │   ├── finetune_field.py              physics fine-tuning, field survey
 │   │   ├── finetune_regular.py            physics fine-tuning, regular models
 │   │   ├── finetune_regular_vnet.py       same, with the MIMO_VNet baseline network
-│   │   ├── finetune_open_properties.py    open-property variant
 │   │   ├── predict_synthetic.py           synthetic-case inversion + figures
-│   │   ├── predict_field.py               field-case inversion + figures
 │   │   ├── evaluate_testset.py            Dice / RMSE on held-out test sets
 │   │   ├── evaluate_dice_misfit.py        Dice-vs-misfit trade-off curves
 │   │   ├── gen_regular_models.py          build regular synthetic models
@@ -127,23 +124,20 @@ to train and invert if datasets are provided.
 
 ## 5. Data
 
-Datasets and kernel matrices are **not** in the repository. Two environment variables
-point the code at your local copies (defaults reproduce the original relative layout,
-so nothing has to be edited):
+Datasets and kernel matrices are **not** in the repository. One environment variable
+points the code at your local copies (its default reproduces the original relative
+layout, so nothing has to be edited):
 
 | Variable | Default | Contents |
 |---|---|---|
 | `DL_DATA_ROOT` | `../Forward_modeling` | synthetic datasets, kernel matrices |
-| `DL_FIELD_ROOT` | `../Fielddata` | processed Jining field data |
 
 ```bash
 # Linux / macOS
 export DL_DATA_ROOT=/data/DL_Inversion/Forward_modeling
-export DL_FIELD_ROOT=/data/DL_Inversion/Fielddata
 
 # Windows PowerShell
-$env:DL_DATA_ROOT  = "D:\data\DL_Inversion\Forward_modeling"
-$env:DL_FIELD_ROOT = "D:\data\DL_Inversion\Fielddata"
+$env:DL_DATA_ROOT = "D:\data\DL_Inversion\Forward_modeling"
 ```
 
 Expected layout, and how to regenerate everything from scratch, is documented in
@@ -162,12 +156,10 @@ cd python/multiclass
 # 1) supervised multiclass pre-training (regular + random-walk model sets)
 python train_pretrain.py
 
-# 2) physics-constrained fine-tuning on the target survey
-python finetune_field.py          # field data
+# 2) physics-constrained fine-tuning on a synthetic target
 python finetune_regular.py        # regular-model test set
 
 # 3) inversion and figures
-python predict_field.py
 python predict_synthetic.py
 
 # 4) metrics
@@ -177,9 +169,8 @@ python evaluate_dice_misfit.py
 
 **Skipping stage 1.** `weights/` ships the epoch-80 pre-trained network, and the
 fine-tuning / prediction scripts load it by file name, so pre-training (and building the
-132 GB training set) is not required to work with the later stages. Each later stage
-still needs the data it operates on: the kernel matrices for the forward operator, and
-the survey grids for the field case.
+132 GB training set) is not required to work with the later stages. Later stages still
+need the kernel matrices, which are used as the forward operator.
 
 Checkpoints and figures are written next to the scripts (the working directory), as in
 the original experiments.

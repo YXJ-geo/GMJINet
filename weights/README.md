@@ -6,7 +6,7 @@ datasets and kernel matrices are not distributed.
 
 | File | Network | Size | Used by |
 |---|---|---|---|
-| `Param_MBIOVnet_变物性数据集_注意力80.pth` | `MBIOVnet(nla='none', num_classes_grav=5, num_classes_mag=5)` | 21.9 MB | `finetune_field.py`, `finetune_regular.py`, `predict_synthetic.py`, `finetune_regular_vnet.py`, `gen_regular_models.py` |
+| `Param_MBIOVnet_变物性数据集_注意力80.pth` | `MBIOVnet(nla='none', num_classes_grav=5, num_classes_mag=5)` | 21.9 MB | `finetune_regular.py`, `predict_synthetic.py`, `finetune_regular_vnet.py`, `gen_regular_models.py` |
 | `Param_MIMOVnet_变物性数据集_注意力80.pth` | `MIMO_VNet(nla='none', num_classes_grav=5, num_classes_mag=5)` | 13.4 MB | `finetune_regular_vnet.py`, `predict_synthetic.py` (baseline branch) |
 
 Loading (verified against this repository's network definitions):
@@ -36,9 +36,3 @@ Notes:
 * `evaluate_testset.py`, `evaluate_dice_misfit.py` and `plot_dice_curve.py` sweep the
   **whole** epoch series to build Dice-vs-epoch curves, so they need the full 1–80
   trajectory rather than the single file here.
-* `predict_field.py` additionally expects a *fine-tuned* checkpoint
-  (`实测_迁移微调0w2.pth`), which is produced by `finetune_field.py` and is not
-  distributed — it depends on the survey data.
-* `finetune_open_properties.py` is an ablation that loads a different pre-trained
-  variant (`Param_Jining_MBIOVnet_Soft新数据集20.pth`), also not distributed; point it
-  at the checkpoint above to run it on the released weights.

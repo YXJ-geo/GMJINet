@@ -1,12 +1,10 @@
 # ---------------------------------------------------------------------------
 # Data locations. Override with environment variables instead of editing code:
 #   DL_DATA_ROOT   synthetic datasets / kernel matrices  (default ../Forward_modeling)
-#   DL_FIELD_ROOT  field data (Jining survey)            (default ../Fielddata)
 # ---------------------------------------------------------------------------
 import os as _os
 
 _DATA_ROOT = _os.environ.get('DL_DATA_ROOT', '../Forward_modeling')
-_FIELD_ROOT = _os.environ.get('DL_FIELD_ROOT', '../Fielddata')
 _WEIGHTS = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
                       '..', '..', 'weights')
 import torch
@@ -75,8 +73,6 @@ mpl.use('Qt5Agg')
 filepath_nn_params = _WEIGHTS + r'/Param_MBIOVnet_变物性数据集_注意力80.pth'
 
 # 工区数据路径
-filepath_grav_field = _FIELD_ROOT + r'/data_processed/grav/Jining_Fielddata_grav.mat'
-filepath_mag_field = _FIELD_ROOT + r'/data_processed/mag/Jining_Fielddata_RTPmag.mat'
 
 # 记录训练损失
 # filepath_loss = '合成_迁移微调CB.csv'
@@ -356,12 +352,10 @@ trainable_params_share = sum(p.numel() for p in model.shared_encoder.parameters(
 print(f"融合模块可训练参数数量: {trainable_params_share}")  # 若为0，则无参数可更新
 
 # # 读取工区数据
-# tru_grav = scio.loadmat(filepath_grav_field)
 # d_grav = tru_grav['A']
 # d_grav = np.nan_to_num(d_grav)
 # d_grav = d_grav.reshape((1,1,yobs,xobs))
 #
-# tru_mag = scio.loadmat(filepath_mag_field)
 # d_mag = tru_mag['Tp']
 # d_mag = np.nan_to_num(d_mag)
 # d_mag = d_mag.reshape((1,1,yobs,xobs))

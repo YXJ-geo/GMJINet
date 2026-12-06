@@ -1,13 +1,12 @@
 # Data layout and how to regenerate the datasets
 
 Nothing in this folder is committed. Everything below is produced locally with the
-MATLAB code in `matlab/`, and the Python scripts read it through two environment
-variables:
+MATLAB code in `matlab/`, and the Python scripts read it through one environment
+variable:
 
 | Variable | Default | Contents |
 |---|---|---|
 | `DL_DATA_ROOT` | `../Forward_modeling` | kernel matrices, synthetic datasets |
-| `DL_FIELD_ROOT` | `../Fielddata` | processed field data (Jining survey) |
 
 The layout expected under `DL_DATA_ROOT` is the one the original project used, so the
 defaults reproduce it exactly.
@@ -102,24 +101,20 @@ Datasets referenced by the scripts:
 
 ---
 
-## 2. Field data (`DL_FIELD_ROOT`)
+## 2. Field data
 
-The Jining survey data are **not** redistributable and are not included. If you have
-your own survey, the code needs two files with the same shapes the loaders expect:
+Not distributed. The Jining (济宁) and Galinge (尕林格) surveys are not ours to
+redistribute, and the survey-processing scripts (Surfer grid conversion, reduction to
+the pole, vertical derivative) and the field fine-tuning / prediction scripts are
+withheld with them.
 
-```
-<DL_FIELD_ROOT>/data_processed/grav/Jining_Fielddata_grav.mat      % variable: d
-<DL_FIELD_ROOT>/data_processed/mag/Jining_Fielddata_RTPmag.mat      % RTP magnetics
-```
+If you want to apply this method to your own survey, you will need, at minimum:
 
-`matlab/field_preprocess/` is not part of this repository — the survey preprocessing
-(Surfer grid conversion, reduction to the pole, vertical derivative) is withheld together
-with the survey data. Supply the two `.mat` files above in whatever way suits your own
-data; only their variable names and shapes matter to the loaders.
-
-The kernel matrix must be built on the **same grid and observation geometry** as the
-survey data, otherwise the forward-operator misfit in the fine-tuning step is
-meaningless.
+* a kernel matrix built on **your** grid and observation geometry (otherwise the
+  forward-operator misfit is meaningless);
+* the survey anomaly grids in the same shape the network expects (`56 × 64`);
+* a fine-tuning script adapted to your data — the released pipeline is the synthetic
+  case and can be used as the template.
 
 ---
 
