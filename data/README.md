@@ -20,8 +20,8 @@ The synthetic datasets and kernel matrices used in the paper are archived on Zen
 > DOI: <https://doi.org/10.5281/zenodo.XXXXXXX>
 > <!-- replace XXXXXXX with the real record id after publishing the Zenodo record -->
 
-Download the three `.tar` archives, extract them **into the same directory**, and set
-`DL_DATA_ROOT` to it. Total download ≈ 4.4 GB, ≈ 108 800 `.mat` files.
+Download the five `.tar` archives, extract them **into the same directory**, and set
+`DL_DATA_ROOT` to it. Total download ≈ 4.5 GB, ≈ 108 800 `.mat` files.
 
 The resulting layout is:
 
