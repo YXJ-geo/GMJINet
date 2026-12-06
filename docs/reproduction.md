@@ -35,7 +35,7 @@ scripts load by file name, so **stage 1 (pre-training) can be skipped**:
 
 ```bash
 cd python/multiclass
-python finetune_regular.py     # loads ../weights/Param_MBIOVnet_变物性数据集_注意力80.pth
+python finetune_regular.py     # loads <repo>/weights/Param_MBIOVnet_变物性数据集_注意力80.pth
 python predict_synthetic.py
 ```
 

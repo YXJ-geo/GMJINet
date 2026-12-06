@@ -7,6 +7,8 @@ import os as _os
 
 _DATA_ROOT = _os.environ.get('DL_DATA_ROOT', '../Forward_modeling')
 _FIELD_ROOT = _os.environ.get('DL_FIELD_ROOT', '../Fielddata')
+_WEIGHTS = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
+                      '..', '..', 'weights')
 import torch
 import torch.nn as nn
 
@@ -55,7 +57,7 @@ NUM_CLASSES_MAG = len(magnetization_list)  # 多分类类别数
 # 重力数据RMSE Ed tensor(0.5478, dtype=torch.float64)
 # 磁力数据RMSE Ed tensor(61.1543, dtype=torch.float64)
 
-# filepath_nn = r'../weights/Param_MBIOVnet_变物性数据集_注意力80.pth'
+# filepath_nn = _WEIGHTS + r'/Param_MBIOVnet_变物性数据集_注意力80.pth'
 filepath_nn = r'./实测_迁移微调0w2.pth'
 
 
@@ -175,7 +177,7 @@ print('磁力数据RMSE Ed', RMSE(pre_d_mag, np.mat(d_mag[0, 0])))
 # y = 0，32，64
 
 # # 绘制预测模型深度剖面图（X-迁移学习-数据拟合+结构约束）
-if filepath_nn == r'../weights/Param_MBIOVnet_变物性数据集_注意力80.pth':
+if filepath_nn == _WEIGHTS + r'/Param_MBIOVnet_变物性数据集_注意力80.pth':
     plot_contour_d_Jining_res_auto(pre_d_grav, dtype='grav', name='pre_d_grav{}'.format('D'), low=-2, high=16, ncolor=18, tick_interval=2)
     plot_contour_d_Jining_res_auto(pre_d_mag, dtype='mag', name='pre_d_mag{}'.format('D'), low=-500, high=5500, ncolor=12, tick_interval=2)
     plot_contour_d_Jining_res_auto(res_d_grav, dtype='grav', name='res_d_grav{}'.format('D'), low=-5, high=5, ncolor=10, tick_interval=2)

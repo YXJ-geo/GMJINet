@@ -7,6 +7,8 @@ import os as _os
 
 _DATA_ROOT = _os.environ.get('DL_DATA_ROOT', '../Forward_modeling')
 _FIELD_ROOT = _os.environ.get('DL_FIELD_ROOT', '../Fielddata')
+_WEIGHTS = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
+                      '..', '..', 'weights')
 import numpy as np
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
@@ -298,7 +300,7 @@ if __name__ == "__main__":
 
     banner = True
 
-    filepath_nn = r'../weights/Param_MIMOVnet_变物性数据集_注意力80.pth'
+    filepath_nn = _WEIGHTS + r'/Param_MIMOVnet_变物性数据集_注意力80.pth'
     net_name = "VD"
     model = MIMO_VNet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
@@ -306,7 +308,7 @@ if __name__ == "__main__":
     net_name = "VP"
     model = MIMO_VNet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
-    filepath_nn = r'../weights/Param_MBIOVnet_变物性数据集_注意力80.pth'
+    filepath_nn = _WEIGHTS + r'/Param_MBIOVnet_变物性数据集_注意力80.pth'
     net_name = "XD"
     model = MBIOVnet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 

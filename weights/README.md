@@ -16,10 +16,14 @@ import torch
 from MBIOVnet import MBIOVnet
 
 model = MBIOVnet(nla='none', num_classes_grav=5, num_classes_mag=5)
-model.load_state_dict(torch.load('../weights/Param_MBIOVnet_变物性数据集_注意力80.pth',
+model.load_state_dict(torch.load('weights/Param_MBIOVnet_变物性数据集_注意力80.pth',
                                  map_location='cpu'))
 model.eval()
 ```
+
+The scripts do not hard-code a working directory: each one resolves this folder from its
+own location (`_WEIGHTS = <script dir>/../../weights`), so they work from
+`python/multiclass/` or from anywhere else.
 
 Notes:
 
@@ -35,3 +39,6 @@ Notes:
 * `predict_field.py` additionally expects a *fine-tuned* checkpoint
   (`实测_迁移微调0w2.pth`), which is produced by `finetune_field.py` and is not
   distributed — it depends on the survey data.
+* `finetune_open_properties.py` is an ablation that loads a different pre-trained
+  variant (`Param_Jining_MBIOVnet_Soft新数据集20.pth`), also not distributed; point it
+  at the checkpoint above to run it on the released weights.

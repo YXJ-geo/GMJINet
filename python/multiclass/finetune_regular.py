@@ -7,6 +7,8 @@ import os as _os
 
 _DATA_ROOT = _os.environ.get('DL_DATA_ROOT', '../Forward_modeling')
 _FIELD_ROOT = _os.environ.get('DL_FIELD_ROOT', '../Fielddata')
+_WEIGHTS = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
+                      '..', '..', 'weights')
 import torch
 import time
 from MBIOVnet import *
@@ -70,7 +72,7 @@ os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 mpl.use('Qt5Agg')
 
 # 预优模型路径
-filepath_nn_params = r'../weights/Param_MBIOVnet_变物性数据集_注意力80.pth'
+filepath_nn_params = _WEIGHTS + r'/Param_MBIOVnet_变物性数据集_注意力80.pth'
 
 # 工区数据路径
 filepath_grav_field = _FIELD_ROOT + r'/data_processed/grav/Jining_Fielddata_grav.mat'
