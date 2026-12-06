@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code in your research, please cite the manuscript below."
+title: "GMJINet: Deep Learning for Joint Inversion of Gravity and Magnetic Data via Multiclass Pre-Training and Physics-Constrained Fine-Tuning"
+type: software
+authors:
+  # TODO: replace with the author list of the manuscript
+  - family-names: "TODO"
+    given-names: "TODO"
+repository-code: "https://github.com/TODO/GMJINet"
+license: MIT
+keywords:
+  - gravity
+  - magnetics
+  - joint inversion
+  - deep learning
+  - physics-constrained
+version: 0.1.0
+date-released: "2026-11-11"
+preferred-citation:
+  type: article
+  title: "Deep Learning for Joint Inversion of Gravity and Magnetic Data via Multiclass Pre-Training and Physics-Constrained Fine-Tuning"
+  authors:
+    - family-names: "TODO"
+      given-names: "TODO"
+  journal: "Geophysical Journal International"
+  year: 2026
+  note: "under review (GJI-26-0160)"
