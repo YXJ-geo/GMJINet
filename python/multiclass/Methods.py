@@ -56,8 +56,8 @@ def synthesize_gm_model_CB(
     z_start, z_end = Zbound
 
 
-    assert len(density_list) >= 5, "密度列表长度需≥5，保证5个块体各取不同值"
-    assert len(magnetization_list) >= 5, "磁化列表长度需≥5，保证5个块体各取不同值"
+    assert len(density_list) >= 5, "density_list needs at least 5 values to give 5 distinct classes"
+    assert len(magnetization_list) >= 5, "magnetization_list needs at least 5 values to give 5 distinct classes"
 
 
     z_upper_s = z_start
@@ -67,13 +67,13 @@ def synthesize_gm_model_CB(
     z_lower_e = z_end
 
     min_z_gap = z_lower_s - z_upper_e
-    assert min_z_gap >= gap, f"Z轴块体间隔不足！需至少{gap}，当前仅{min_z_gap}（上下块体重叠/无间隔）"
+    assert min_z_gap >= gap, f"Z spacing too small: require >= {gap}, got {min_z_gap}; bodies may overlap"
 
-    assert z_upper_e <= z_size, f"上方块体越界！结束位置{z_upper_e}超过Z轴最大尺寸{z_size}"
-    assert z_lower_s >= 0, f"下方块体越界！起始位置{z_lower_s}小于Z轴最小尺寸0"
+    assert z_upper_e <= z_size, f"Upper bound out of range: {z_upper_e} exceeds Z size {z_size}"
+    assert z_lower_s >= 0, f"Lower bound out of range: start {z_lower_s} < 0"
 
-    assert (x_end - x_start) >= nx, f"X边界不足，需至少容纳{nx}大小块体（X方向）"
-    assert (y_end - y_start) >= ny, f"Y边界不足，需至少容纳{ny}大小块体（Y方向）"
+    assert (x_end - x_start) >= nx, f"X bounds too small: need >= {nx} cells for the smallest body"
+    assert (y_end - y_start) >= ny, f"Y bounds too small: need >= {ny} cells for the smallest body"
 
 
     density_5 = sorted(random.sample(density_list, 5))
@@ -167,8 +167,8 @@ def synthesize_gm_model_CB(
 
     used_dens = np.unique(density_model[density_model != 0])
     used_mag = np.unique(magnetization_model[magnetization_model != 0])
-    assert len(used_dens) == 5, f"密度值未用完！仅使用了{len(used_dens)}个，需使用5个"
-    assert len(used_mag) == 5, f"磁化值未用完！仅使用了{len(used_mag)}个，需使用5个"
+    assert len(used_dens) == 5, f"Density values not fully used: {len(used_dens)} of 5"
+    assert len(used_mag) == 5, f"Magnetization values not fully used: {len(used_mag)} of 5"
 
     return density_model, magnetization_model
 
@@ -541,7 +541,7 @@ def Dice_re(pre, tru):
 def body_smooth_loss(current_model):
 
     if current_model.dim() != 3:
-        raise ValueError(f"输入需为3维张量（D,H,W），当前维度：{current_model.dim()}，形状：{current_model.shape}")
+        raise ValueError(f"Model must be 3-D (D,H,W); got {current_model.dim()}D with shape {current_model.shape}")
 
 
     pad_d = (0, 0, 0, 0, 1, 1)
