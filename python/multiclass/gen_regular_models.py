@@ -294,7 +294,7 @@ if __name__ == "__main__":
     # model = MIMO_VNet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
     # 迁移学习
-    filepath_nn = r'./合成_迁移微调REGS.pth'
+    filepath_nn = _WEIGHTS + r'/合成_迁移微调REGS-newcenter.pth'  # 由 finetune_regular.py 产出
     net_name = "XP"
     model = MBIOVnet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 

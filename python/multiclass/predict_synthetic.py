@@ -302,7 +302,7 @@ if __name__ == "__main__":
     net_name = "VD"
     model = MIMO_VNet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
-    filepath_nn = r'./合成_迁移微调REGS_VNet.pth'
+    filepath_nn = _WEIGHTS + r'/合成_迁移微调REGS_VNet.pth'
     net_name = "VP"
     model = MIMO_VNet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
@@ -311,7 +311,7 @@ if __name__ == "__main__":
     model = MBIOVnet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
     # # 迁移学习
-    # filepath_nn = r'./合成_迁移微调REGS-newcenter.pth'
+    # filepath_nn = _WEIGHTS + r'/合成_迁移微调REGS-newcenter.pth'
     # net_name = "XP"
     # model = MBIOVnet(nla="none", num_classes_grav=NUM_CLASSES_GRAV, num_classes_mag=NUM_CLASSES_MAG)
 
