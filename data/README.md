@@ -22,21 +22,28 @@ The synthetic datasets and kernel matrices used in the paper are archived on Zen
 Download the five `.tar` archives, extract them **into the same directory**, and set
 `DL_DATA_ROOT` to it. Total download ≈ 4.5 GB, ≈ 108 800 `.mat` files.
 
+**Note on sample counts.** The archives contain more cuboid models than the paper uses.
+`train_pretrain.py` reads 4,480 training and 1,920 validation cuboid models plus all
+17,920 training and 7,680 validation random-walk models, i.e. 22,400 training and 9,600
+validation samples per modality (cuboid : random-walk = 1 : 4), as reported in the paper.
+The remaining cuboid models are not read by the released code; training on the full
+archive would give a 1 : 1 ratio and different results.
+
 The resulting layout is:
 
 ```
 DL_DATA_ROOT/
 ├── Generate_data/
 │   ├── data56x64_Jining_multibodyCB/         # cuboid models
-│   │   ├── tra_part_grav/ data{i}.mat        i = 1 … 17920
+│   │   ├── tra_part_grav/ data{i}.mat        i = 0 … 17919
 │   │   ├── tra_part_mag/  data{i}.mat
-│   │   ├── val_part_grav/ data{i}.mat        i = 1 … 7680
+│   │   ├── val_part_grav/ data{i}.mat        i = 0 … 7679
 │   │   ├── val_part_mag/  data{i}.mat
-│   │   ├── test_part_grav/ data{i}.mat       i = 1 … 3200
+│   │   ├── test_part_grav/ data{i}.mat       i = 0 … 3199
 │   │   └── test_part_mag/  data{i}.mat
 │   └── data56x64_Jining_singlebodyRW160/     # random-walk models
-│       ├── tra_part_grav/ tra_part_mag/
-│       └── val_part_grav/ val_part_mag/
+│       ├── tra_part_grav/ tra_part_mag/     i = 0 … 17919
+│       └── val_part_grav/ val_part_mag/     i = 0 … 7679
 └── Generate_kernelmatrix/
     ├── G56x64x24_grav_Jining.mat             # HDF5, variable G, (86016, 3584)
     └── G56x64x24_deltaT_I90_D0_Jining.mat

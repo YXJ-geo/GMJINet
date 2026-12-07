@@ -94,8 +94,13 @@ Datasets referenced by the scripts:
 
 | Dataset | Samples (tra / val / test) | Role |
 |---|---|---|
-| `data56x64_Jining_multibodyCB` | 17,920 / 7,680 / 3,200 | multi-body (cuboid) models, used for pre-training |
-| `data56x64_Jining_singlebodyRW160` | 17,920 / 7,680 / — | single-body random-walk models, used for pre-training |
+| `data56x64_Jining_multibodyCB` | 17,920 / 7,680 / 3,200 (archive) | multi-body (cuboid) models; `train_pretrain.py` reads the first 4,480 / 1,920 |
+| `data56x64_Jining_singlebodyRW160` | 17,920 / 7,680 (archive) | single-body random-walk models, all read by `train_pretrain.py` |
+
+The cuboid archive contains more models than the paper uses: `train_pretrain.py` reads
+4,480 training and 1,920 validation cuboid models together with all 17,920 / 7,680
+random-walk models, giving 22,400 training and 9,600 validation samples per modality
+(cuboid : random-walk = 1 : 4), the numbers reported in the paper.
 
 These are the two datasets the released scripts read, and they are the two archived on
 Zenodo. Other dataset variants generated during the study are not referenced by this
