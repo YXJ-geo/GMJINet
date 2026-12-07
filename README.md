@@ -78,8 +78,7 @@ Details: [`docs/method.md`](docs/method.md).
 ├── weights/                 # released pre-trained and fine-tuned checkpoints
 ├── results/                 # reproduced figures + metrics (see results/README.md)
 ├── requirements.txt
-├── LICENSE                  # MIT
-└── CITATION.cff
+└── LICENSE                  # MIT
 ```
 
 Script naming convention: `train_*` trains, `finetune_*` adapts a pre-trained model
